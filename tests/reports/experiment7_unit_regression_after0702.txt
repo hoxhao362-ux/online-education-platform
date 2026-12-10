@@ -1,0 +1,39 @@
+............................................................F.F................................
+======================================================================
+FAIL: test_login_failure_is_logged (test_exp7_exception_log.BusinessExceptionLoggingTest.test_login_failure_is_logged)
+登录失败 401：应记录日志，便于异常登录排查
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_exception_log.py", line 61, in test_login_failure_is_logged
+    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\python\python\Lib\unittest\_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on app
+
+======================================================================
+FAIL: test_validation_error_is_logged (test_exp7_exception_log.BusinessExceptionLoggingTest.test_validation_error_is_logged)
+参数校验 400：应记录 WARNING 日志且包含请求路径
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_exception_log.py", line 48, in test_validation_error_is_logged
+    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\python\python\Lib\unittest\_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on app
+
+----------------------------------------------------------------------
+Ran 95 tests in 6.825s
+
+FAILED (failures=2)

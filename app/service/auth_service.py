@@ -110,7 +110,11 @@ class AuthService:
             account = account.upper()  # 工号统一大写，避免大小写差异
         password = validators.get_string(data, "password", "密码", max_len=32)
 
+        # 缺陷修复 BUG-07-01：role 缺省、空串、纯空白均视为“自动识别”；
+        # 显式传入时忽略首尾空白与大小写，避免合法登录被误判为角色非法
         role = data.get("role")
+        if isinstance(role, str):
+            role = role.strip().lower() or None
         if role is not None:
             if role not in (ROLE_STUDENT, ROLE_TEACHER):
                 raise BusinessException("角色只能为 student 或 teacher")
@@ -161,18 +165,27 @@ class AuthService:
     def update_profile(data: dict) -> dict:
         """修改当前登录用户基础信息（按角色限制可修改字段）"""
         user = get_current_user()
+        optional_keys = {"email", "major", "class_name", "title", "department"}
         fields = {}
         for key, label, max_len in (
             ("name", "姓名", 30), ("email", "邮箱", 60),
             ("major", "专业", 50), ("class_name", "班级", 30),
             ("title", "职称", 20), ("department", "所属院系", 50)
         ):
-            value = validators.get_string(
-                data, key, label, required=False, max_len=max_len
+            if key not in data:
+                continue
+            raw = data.get(key)
+            # 缺陷修复 BUG-07-02：可选字段显式提交空串/NULL 表示“清空”，写 NULL；
+            # 字段未提交则保持原值，避免把“不修改”和“清空”混为一谈
+            if key in optional_keys and (
+                raw is None or (isinstance(raw, str) and not raw.strip())
+            ):
+                fields[key] = None
+                continue
+            fields[key] = validators.get_string(
+                data, key, label, required=True, max_len=max_len
             )
-            if value is not None:
-                fields[key] = value
-        if "email" in fields:
+        if fields.get("email"):
             validators.validate_email(fields["email"])
         if not fields:
             raise BusinessException("没有需要修改的字段")
@@ -183,7 +196,7 @@ class AuthService:
             if not fields:
                 raise BusinessException("学生仅可修改姓名、邮箱、专业、班级")
             # 缺陷修复 DEF-06-01：邮箱在 student 表内唯一，修改前先做唯一性校验
-            if "email" in fields:
+            if fields.get("email"):
                 owner = StudentDao.find_by_email(fields["email"])
                 if owner is not None and owner.student_id != user["user_id"]:
                     raise DuplicateException("该邮箱已被使用")
@@ -193,7 +206,7 @@ class AuthService:
             fields = {k: v for k, v in fields.items() if k in allowed}
             if not fields:
                 raise BusinessException("教师仅可修改姓名、邮箱、职称、院系")
-            if "email" in fields:
+            if fields.get("email"):
                 owner = TeacherDao.find_by_email(fields["email"])
                 if owner is not None and owner.teacher_id != user["user_id"]:
                     raise DuplicateException("该邮箱已被使用")

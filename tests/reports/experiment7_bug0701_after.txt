@@ -1,0 +1,13 @@
+test_blank_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_blank_role_falls_back_to_auto_detect)
+role=""（自动识别）时应按账号自动识别为学生并登录成功 ... ok
+test_invalid_role_still_rejected (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_invalid_role_still_rejected)
+非法角色仍需拦截（修复不能放宽为任意值） ... ok
+test_role_ignores_case_and_spaces (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_role_ignores_case_and_spaces)
+role=" Teacher " 应归一化为 teacher 后正常登录 ... ok
+test_whitespace_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_whitespace_role_falls_back_to_auto_detect)
+role 为纯空白时应视为未指定，而不是非法角色 ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.390s
+
+OK

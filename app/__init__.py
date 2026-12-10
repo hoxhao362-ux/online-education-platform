@@ -73,6 +73,12 @@ def _register_error_handlers(app: Flask):
 
     @app.errorhandler(BusinessException)
     def handle_business_exception(error: BusinessException):
+        # 缺陷修复 BUG-07-03：业务异常（含登录失败、参数校验、越权）落 WARNING 日志；
+        # 只记录方法、路径、业务码与提示，不记录请求体，避免密码等敏感信息外泄
+        app.logger.warning(
+            "业务异常 %s %s -> %s %s",
+            request.method, request.path, error.code, error.message
+        )
         return fail(error.message, error.code)
 
     @app.errorhandler(HTTPException)

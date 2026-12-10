@@ -1,0 +1,151 @@
+test_blank_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_blank_role_falls_back_to_auto_detect)
+role=""（自动识别）时应按账号自动识别为学生并登录成功 ... ERROR
+test_invalid_role_still_rejected (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_invalid_role_still_rejected)
+非法角色仍需拦截（修复不能放宽为任意值） ... ok
+test_role_ignores_case_and_spaces (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_role_ignores_case_and_spaces)
+role=" Teacher " 应归一化为 teacher 后正常登录 ... ERROR
+test_whitespace_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_whitespace_role_falls_back_to_auto_detect)
+role 为纯空白时应视为未指定，而不是非法角色 ... ERROR
+test_blank_name_rejected (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_blank_name_rejected)
+姓名是必填字段，显式清空应提示不能为空 ... FAIL
+test_duplicate_email_still_rejected (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_duplicate_email_still_rejected)
+回归：填写他人邮箱仍返回 409，且不执行更新 ... ok
+test_student_clears_email_without_unique_check (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_student_clears_email_without_unique_check)
+学生清空邮箱：跳过唯一性查询，直接写 NULL ... ERROR
+test_student_clears_major_and_class (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_student_clears_major_and_class)
+学生清空专业与班级：应向 DAO 传递 None，而不是忽略字段 ... ERROR
+test_teacher_clears_title_and_department (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_teacher_clears_title_and_department)
+教师清空职称与院系：同样应写入 NULL ... ERROR
+test_login_failure_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_login_failure_is_logged)
+登录失败 401：应记录日志，便于异常登录排查 ... FAIL
+test_unknown_exception_still_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_unknown_exception_still_logged)
+回归：未知异常仍由 500 处理器记录堆栈并返回通用提示 ... ok
+test_validation_error_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_validation_error_is_logged)
+参数校验 400：应记录 WARNING 日志且包含请求路径 ... FAIL
+
+======================================================================
+ERROR: test_blank_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_blank_role_falls_back_to_auto_detect)
+role=""（自动识别）时应按账号自动识别为学生并登录成功
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_login_role.py", line 68, in test_blank_role_falls_back_to_auto_detect
+    result = AuthService.login(
+        {"account": STUDENT_ID, "password": PASSWORD, "role": ""}
+    )
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 116, in login
+    raise BusinessException("角色只能为 student 或 teacher")
+app.utils.exceptions.BusinessException: 角色只能为 student 或 teacher
+
+======================================================================
+ERROR: test_role_ignores_case_and_spaces (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_role_ignores_case_and_spaces)
+role=" Teacher " 应归一化为 teacher 后正常登录
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_login_role.py", line 85, in test_role_ignores_case_and_spaces
+    result = AuthService.login(
+        {"account": "t2001", "password": PASSWORD, "role": " Teacher "}
+    )
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 116, in login
+    raise BusinessException("角色只能为 student 或 teacher")
+app.utils.exceptions.BusinessException: 角色只能为 student 或 teacher
+
+======================================================================
+ERROR: test_whitespace_role_falls_back_to_auto_detect (tests.unit.test_exp7_login_role.LoginRoleNormalizationTest.test_whitespace_role_falls_back_to_auto_detect)
+role 为纯空白时应视为未指定，而不是非法角色
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_login_role.py", line 77, in test_whitespace_role_falls_back_to_auto_detect
+    result = AuthService.login(
+        {"account": STUDENT_ID, "password": PASSWORD, "role": "   "}
+    )
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 116, in login
+    raise BusinessException("角色只能为 student 或 teacher")
+app.utils.exceptions.BusinessException: 角色只能为 student 或 teacher
+
+======================================================================
+ERROR: test_student_clears_email_without_unique_check (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_student_clears_email_without_unique_check)
+学生清空邮箱：跳过唯一性查询，直接写 NULL
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_profile_clear.py", line 84, in test_student_clears_email_without_unique_check
+    AuthService.update_profile({"email": ""})
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 178, in update_profile
+    raise BusinessException("没有需要修改的字段")
+app.utils.exceptions.BusinessException: 没有需要修改的字段
+
+======================================================================
+ERROR: test_student_clears_major_and_class (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_student_clears_major_and_class)
+学生清空专业与班级：应向 DAO 传递 None，而不是忽略字段
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_profile_clear.py", line 74, in test_student_clears_major_and_class
+    AuthService.update_profile({"major": "", "class_name": "   "})
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 178, in update_profile
+    raise BusinessException("没有需要修改的字段")
+app.utils.exceptions.BusinessException: 没有需要修改的字段
+
+======================================================================
+ERROR: test_teacher_clears_title_and_department (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_teacher_clears_title_and_department)
+教师清空职称与院系：同样应写入 NULL
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_profile_clear.py", line 94, in test_teacher_clears_title_and_department
+    AuthService.update_profile({"title": "", "department": ""})
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\node\软件设计\online_education_platform\app\service\auth_service.py", line 178, in update_profile
+    raise BusinessException("没有需要修改的字段")
+app.utils.exceptions.BusinessException: 没有需要修改的字段
+
+======================================================================
+FAIL: test_blank_name_rejected (tests.unit.test_exp7_profile_clear.ProfileOptionalFieldClearTest.test_blank_name_rejected)
+姓名是必填字段，显式清空应提示不能为空
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_profile_clear.py", line 103, in test_blank_name_rejected
+    self.assertEqual(ctx.exception.message, "姓名不能为空")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '没有需要修改的字段' != '姓名不能为空'
+- 没有需要修改的字段
++ 姓名不能为空
+
+
+======================================================================
+FAIL: test_login_failure_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_login_failure_is_logged)
+登录失败 401：应记录日志，便于异常登录排查
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_exception_log.py", line 61, in test_login_failure_is_logged
+    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\python\python\Lib\unittest\_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on app
+
+======================================================================
+FAIL: test_validation_error_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_validation_error_is_logged)
+参数校验 400：应记录 WARNING 日志且包含请求路径
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\node\软件设计\online_education_platform\tests\unit\test_exp7_exception_log.py", line 48, in test_validation_error_is_logged
+    with self.assertLogs(self.app.logger, level="WARNING") as logs:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\python\python\Lib\unittest\_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on app
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.351s
+
+FAILED (failures=3, errors=6)

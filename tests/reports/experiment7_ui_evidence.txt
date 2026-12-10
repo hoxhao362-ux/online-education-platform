@@ -1,0 +1,3 @@
+BUG-07-02 清空前: {'major': '软件工程', 'class_name': '软工2302'}
+BUG-07-02 清空后（刷新页面）: {'major': '', 'class_name': ''}
+截图目录: E:\node\软件设计\online_education_platform\tests\reports\experiment7_ui
