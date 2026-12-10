@@ -1,0 +1,54 @@
+{
+  "环境": {
+    "sqlserver": "Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) ",
+    "database": "edu_platform",
+    "student_rows": 3,
+    "teacher_rows": 2,
+    "course_rows": 3
+  },
+  "BUG-07-01a role空串自动识别": {
+    "request": "POST /api/auth/login role=\"\"",
+    "status": 200,
+    "role": "student",
+    "message": "登录成功"
+  },
+  "BUG-07-01b 角色大小写与空白归一化": {
+    "request": "POST /api/auth/login account=t2001 role=\" Teacher \"",
+    "status": 200,
+    "role": "teacher",
+    "message": "登录成功"
+  },
+  "BUG-07-02a 清空专业/班级/邮箱": {
+    "request": "PUT /api/auth/profile {\"major\":\"\",\"class_name\":\"   \",\"email\":\"\"}",
+    "status": 200,
+    "response_major": null,
+    "response_class": null,
+    "response_email": null,
+    "message": "资料修改成功"
+  },
+  "BUG-07-02b 数据库持久化确认": {
+    "db_major": null,
+    "db_class": null,
+    "db_email": null
+  },
+  "BUG-07-02c 演示数据已恢复": {
+    "major": "软件工程",
+    "class_name": "软工2301",
+    "email": "wxm@stu.wit.edu.cn"
+  },
+  "BUG-07-03 业务异常日志": {
+    "status_400": 400,
+    "status_401": 401,
+    "log_lines": [
+      "WARNING 业务异常 POST /api/auth/login -> 400 账号不能为空",
+      "WARNING 业务异常 POST /api/auth/login -> 401 账号或密码错误"
+    ],
+    "password_leaked": false
+  },
+  "回归": {
+    "duplicate_email_status": 409,
+    "duplicate_email_message": "该邮箱已被使用",
+    "404_message": "请求的资源不存在",
+    "405_message": "请求方法不允许"
+  }
+}
