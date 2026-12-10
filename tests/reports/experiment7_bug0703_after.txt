@@ -1,0 +1,11 @@
+test_login_failure_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_login_failure_is_logged)
+登录失败 401：应记录日志，便于异常登录排查 ... ok
+test_unknown_exception_still_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_unknown_exception_still_logged)
+回归：未知异常仍由 500 处理器记录堆栈并返回通用提示 ... ok
+test_validation_error_is_logged (tests.unit.test_exp7_exception_log.BusinessExceptionLoggingTest.test_validation_error_is_logged)
+参数校验 400：应记录 WARNING 日志且包含请求路径 ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.616s
+
+OK
