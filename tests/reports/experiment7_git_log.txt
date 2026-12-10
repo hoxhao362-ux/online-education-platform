@@ -1,0 +1,13 @@
+*   c3821a3 (HEAD -> main) merge: 合并实验七BUG修复分支（BUG-07-01/02/03）
+|\  
+| * 8a2cd28 (fix/bug-correction) test(exp7): 补充缺陷修复接口与UI验证证据
+| * fa49d1b fix(exception): 业务异常补充WARNING日志 (BUG-07-03)
+| * 9c6262b fix(profile): 修复个人资料可选字段无法清空问题 (BUG-07-02)
+| * 62a0a7e fix(auth): 修复登录身份参数未归一化问题 (BUG-07-01)
+|/  
+* 6cda2df chore(exp6): 归档实验六Web页面、测试资产与缺陷修复
+* 8cce312 (origin/main) docs(readme): 补充 GitHub 远程仓库地址
+* 1e84c6f (local-origin/main) fix(security): 统一安全响应头并禁止缓存接口数据
+*   81f8854 merge: 合并Controller层与接口测试分支
+|\  
+| * 41fa8c8 (origin/dev/controller, local-origin/dev/controller, dev/controller) test(api): 新增11个接口冒烟测试用例

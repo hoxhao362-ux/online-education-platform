@@ -1,0 +1,20 @@
+ app/__init__.py                                    |   6 +
+ app/service/auth_service.py                        |  27 ++-
+ tests/api/check_exp7_bugs.py                       | 178 +++++++++++++++++++
+ tests/reports/experiment7_api_verification.json    |  58 ++++++
+ tests/reports/experiment7_api_verification.txt     |  50 ++++++
+ tests/reports/experiment7_bug0701_after.txt        |  13 ++
+ tests/reports/experiment7_bug0702_after.txt        |  15 ++
+ tests/reports/experiment7_bug0703_after.txt        |  11 ++
+ .../reports/experiment7_ui/01_profile_cleared.png  | Bin 0 -> 66150 bytes
+ .../reports/experiment7_ui/02_profile_reloaded.png | Bin 0 -> 62591 bytes
+ tests/reports/experiment7_ui_evidence.txt          |   3 +
+ tests/reports/experiment7_ui_regression.txt        |  21 +++
+ tests/reports/experiment7_unit_after.txt           | 195 +++++++++++++++++++++
+ tests/reports/experiment7_unit_before.txt          | 151 ++++++++++++++++
+ .../experiment7_unit_regression_after0702.txt      |  39 +++++
+ tests/ui/experiment7_evidence.py                   |  77 ++++++++
+ tests/unit/test_exp7_exception_log.py              |  87 +++++++++
+ tests/unit/test_exp7_login_role.py                 | 101 +++++++++++
+ tests/unit/test_exp7_profile_clear.py              | 117 +++++++++++++
+ 19 files changed, 1142 insertions(+), 7 deletions(-)
