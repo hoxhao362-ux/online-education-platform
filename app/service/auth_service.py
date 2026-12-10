@@ -110,7 +110,11 @@ class AuthService:
             account = account.upper()  # 工号统一大写，避免大小写差异
         password = validators.get_string(data, "password", "密码", max_len=32)
 
+        # 缺陷修复 BUG-07-01：role 缺省、空串、纯空白均视为“自动识别”；
+        # 显式传入时忽略首尾空白与大小写，避免合法登录被误判为角色非法
         role = data.get("role")
+        if isinstance(role, str):
+            role = role.strip().lower() or None
         if role is not None:
             if role not in (ROLE_STUDENT, ROLE_TEACHER):
                 raise BusinessException("角色只能为 student 或 teacher")
