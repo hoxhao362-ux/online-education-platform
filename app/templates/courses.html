@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}课程中心 - 在线教育平台{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>课程中心</h1>
+    <p class="muted">浏览当前开放课程，学生可直接提交选课。</p>
+  </div>
+  <div class="search-box">
+    <input id="search-input" type="text" placeholder="按课程号或课程名称搜索">
+    <button id="search-btn" class="btn" type="button">搜索</button>
+  </div>
+</section>
+
+<p id="course-msg" class="form-msg" role="alert"></p>
+
+<div class="card table-card">
+  <table id="course-table">
+    <thead>
+      <tr>
+        <th>课程号</th>
+        <th>课程名称</th>
+        <th>学分</th>
+        <th>学时</th>
+        <th>类型</th>
+        <th>授课教师</th>
+        <th>状态</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="course-tbody">
+      <tr><td colspan="8" class="empty">正在加载课程...</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/courses.js') }}"></script>
+{% endblock %}

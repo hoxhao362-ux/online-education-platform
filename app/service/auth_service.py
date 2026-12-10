@@ -122,6 +122,9 @@ class AuthService:
             user = StudentDao.find_by_id(account)
             if user is None or not verify_password(password, user.password_hash):
                 raise UnauthorizedException("账号或密码错误")
+            # 缺陷修复 DEF-06-02：停用/非在读学籍不允许登录
+            if user.status != 1:
+                raise UnauthorizedException("账号已被停用，请联系管理员")
             user_info = user.to_dict()
         else:
             user = TeacherDao.find_by_id(account)
@@ -179,12 +182,21 @@ class AuthService:
             fields = {k: v for k, v in fields.items() if k in allowed}
             if not fields:
                 raise BusinessException("学生仅可修改姓名、邮箱、专业、班级")
+            # 缺陷修复 DEF-06-01：邮箱在 student 表内唯一，修改前先做唯一性校验
+            if "email" in fields:
+                owner = StudentDao.find_by_email(fields["email"])
+                if owner is not None and owner.student_id != user["user_id"]:
+                    raise DuplicateException("该邮箱已被使用")
             StudentDao.update_profile(user["user_id"], fields)
         else:
             allowed = {"name", "email", "title", "department"}
             fields = {k: v for k, v in fields.items() if k in allowed}
             if not fields:
                 raise BusinessException("教师仅可修改姓名、邮箱、职称、院系")
+            if "email" in fields:
+                owner = TeacherDao.find_by_email(fields["email"])
+                if owner is not None and owner.teacher_id != user["user_id"]:
+                    raise DuplicateException("该邮箱已被使用")
             TeacherDao.update_profile(user["user_id"], fields)
 
         commit()

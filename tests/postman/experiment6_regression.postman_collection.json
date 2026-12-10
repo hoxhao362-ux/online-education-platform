@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "在线教育平台-实验六回归测试",
+    "_postman_id": "e6b2d0c5-8a31-4f74-a062-9d3c8e7f1b24",
+    "description": "回归测试集：已修复缺陷 4 条 + 核心流程与受影响功能 5 条，用于验证修复有效性并观察连带问题。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "studentId",
+      "value": "202301010002"
+    },
+    {
+      "key": "teacherId",
+      "value": "T2001"
+    },
+    {
+      "key": "password",
+      "value": "123456"
+    }
+  ],
+  "item": [
+    {
+      "name": "REG-01 学生登录（核心流程）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+              "pm.test('角色正确', () => pm.expect(pm.response.json().data.role).to.eql('student'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-02 课程列表（受影响功能）",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+              "pm.test('返回开放课程', () => pm.expect(pm.response.json().data.length).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-03 提交选课（核心流程）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/enrollments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "enrollments"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"course_id\": \"C003\",\n  \"term\": \"2025-2026-1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('业务码 201', () => pm.expect(pm.response.json().code).to.eql(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-04 我的课程（核心流程）",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/enrollments/mine",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "enrollments",
+            "mine"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+              "const ids = pm.response.json().data.map(r => r.course_id);",
+              "pm.test('包含 C003', () => pm.expect(ids).to.include('C003'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-05 重复邮箱修改（DEF-06-01）",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "profile"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"wxm@stu.wit.edu.cn\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('业务码 409', () => pm.expect(pm.response.json().code).to.eql(409));",
+              "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"该邮箱已被使用\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-06 退出登录",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-07 停用学生登录（DEF-06-02）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"202301019999\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('业务码 401', () => pm.expect(pm.response.json().code).to.eql(401));",
+              "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"账号已被停用，请联系管理员\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-08 405 中文提示（DEF-06-03）",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 405', () => pm.response.to.have.status(405));",
+              "pm.test('业务码 405', () => pm.expect(pm.response.json().code).to.eql(405));",
+              "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求方法不允许\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REG-09 404 中文提示（DEF-06-04）",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/not-exists",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "not-exists"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('业务码 404', () => pm.expect(pm.response.json().code).to.eql(404));",
+              "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求的资源不存在\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

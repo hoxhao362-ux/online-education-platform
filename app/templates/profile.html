@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}个人中心 - 在线教育平台{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>个人中心</h1>
+    <p class="muted">查看并修改本人基础资料，账号与角色不可修改。</p>
+  </div>
+</section>
+
+<div class="card profile-card">
+  <div id="profile-summary" class="profile-summary"></div>
+
+  <form id="profile-form" novalidate>
+    <div class="form-grid">
+      <div>
+        <label for="profile-name">姓名</label>
+        <input id="profile-name" type="text" maxlength="30">
+      </div>
+      <div>
+        <label for="profile-email">邮箱</label>
+        <input id="profile-email" type="email" maxlength="60">
+      </div>
+      <div id="student-fields">
+        <label for="profile-major">专业</label>
+        <input id="profile-major" type="text" maxlength="50">
+      </div>
+      <div id="student-class-field">
+        <label for="profile-class">班级</label>
+        <input id="profile-class" type="text" maxlength="30">
+      </div>
+      <div id="teacher-title-field" class="hidden">
+        <label for="profile-title">职称</label>
+        <input id="profile-title" type="text" maxlength="20">
+      </div>
+      <div id="teacher-dept-field" class="hidden">
+        <label for="profile-dept">所属院系</label>
+        <input id="profile-dept" type="text" maxlength="50">
+      </div>
+    </div>
+
+    <button id="save-profile" class="btn primary" type="submit">保存修改</button>
+    <p id="profile-msg" class="form-msg" role="alert"></p>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

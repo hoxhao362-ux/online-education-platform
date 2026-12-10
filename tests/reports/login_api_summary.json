@@ -1,0 +1,456 @@
+{
+  "requests": 16,
+  "assertions": 35,
+  "failures": 0,
+  "duration_ms": 2082,
+  "items": [
+    {
+      "name": "API-01 未登录查询资料",
+      "method": "GET",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "me"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 401,
+      "code": 401,
+      "message": "请先登录",
+      "time_ms": 29,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":401,\"data\":null,\"message\":\"请先登录\"}\n"
+    },
+    {
+      "name": "API-02 学生正常登录",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 200,
+      "code": 200,
+      "message": "登录成功",
+      "time_ms": 231,
+      "assertions": 5,
+      "assertions_failed": 0,
+      "body": "{\"code\":200,\"data\":{\"role\":\"student\",\"user\":{\"birth_date\":null,\"class_name\":\"软工2302\",\"created_at\":null,\"email\":\"zhaomin@wit.edu.cn\",\"enroll_year\":2023,\"gender\":\"女\",\"major\":\"软件工程\",\"name\":\"赵敏\",\"phone\":null,\"status\":1,\"student_id\":\"202301010002\"}},\"message\":\"登录成功\"}\n"
+    },
+    {
+      "name": "API-03 登录后查询本人资料",
+      "method": "GET",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "me"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 200,
+      "code": 200,
+      "message": "success",
+      "time_ms": 5,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":200,\"data\":{\"role\":\"student\",\"user\":{\"birth_date\":null,\"class_name\":\"软工2302\",\"created_at\":null,\"email\":\"zhaomin@wit.edu.cn\",\"enroll_year\":2023,\"gender\":\"女\",\"major\":\"软件工程\",\"name\":\"赵敏\",\"phone\":null,\"status\":1,\"student_id\":\"202301010002\"}},\"message\":\"success\"}\n"
+    },
+    {
+      "name": "API-04 教师登录（工号小写）",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 200,
+      "code": 200,
+      "message": "登录成功",
+      "time_ms": 226,
+      "assertions": 3,
+      "assertions_failed": 0,
+      "body": "{\"code\":200,\"data\":{\"role\":\"teacher\",\"user\":{\"created_at\":null,\"department\":\"计算机学院\",\"email\":\"zhangwei@wit.edu.cn\",\"gender\":\"男\",\"hire_date\":null,\"name\":\"张伟\",\"phone\":null,\"teacher_id\":\"T2001\",\"title\":\"教授\"}},\"message\":\"登录成功\"}\n"
+    },
+    {
+      "name": "API-05 账号为空",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "账号不能为空",
+      "time_ms": 5,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"账号不能为空\"}\n"
+    },
+    {
+      "name": "API-06 密码为空",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "密码不能为空",
+      "time_ms": 6,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"密码不能为空\"}\n"
+    },
+    {
+      "name": "API-07 缺少密码字段",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "密码不能为空",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"密码不能为空\"}\n"
+    },
+    {
+      "name": "API-08 账号不存在",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 401,
+      "code": 401,
+      "message": "账号或密码错误",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":401,\"data\":null,\"message\":\"账号或密码错误\"}\n"
+    },
+    {
+      "name": "API-09 密码错误",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 401,
+      "code": 401,
+      "message": "账号或密码错误",
+      "time_ms": 229,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":401,\"data\":null,\"message\":\"账号或密码错误\"}\n"
+    },
+    {
+      "name": "API-10 角色非法",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "角色只能为 student 或 teacher",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"角色只能为 student 或 teacher\"}\n"
+    },
+    {
+      "name": "API-11 账号超长（13 位）",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "账号长度需在 1~12 个字符之间",
+      "time_ms": 3,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"账号长度需在 1~12 个字符之间\"}\n"
+    },
+    {
+      "name": "API-12 密码超长（33 位）",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "密码长度需在 1~32 个字符之间",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"密码长度需在 1~32 个字符之间\"}\n"
+    },
+    {
+      "name": "API-13 账号类型错误（数字）",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "账号必须为字符串",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"账号必须为字符串\"}\n"
+    },
+    {
+      "name": "API-14 SQL 注入账号",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 401,
+      "code": 401,
+      "message": "账号或密码错误",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":401,\"data\":null,\"message\":\"账号或密码错误\"}\n"
+    },
+    {
+      "name": "API-15 非 JSON 请求体",
+      "method": "POST",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 400,
+      "code": 400,
+      "message": "请求体必须为 JSON 对象",
+      "time_ms": 4,
+      "assertions": 2,
+      "assertions_failed": 0,
+      "body": "{\"code\":400,\"data\":null,\"message\":\"请求体必须为 JSON 对象\"}\n"
+    },
+    {
+      "name": "API-16 请求方法不允许",
+      "method": "GET",
+      "url": {
+        "protocol": "http",
+        "port": "5000",
+        "path": [
+          "api",
+          "auth",
+          "login"
+        ],
+        "host": [
+          "127",
+          "0",
+          "0",
+          "1"
+        ],
+        "query": [],
+        "variable": []
+      },
+      "status": 405,
+      "code": 405,
+      "message": "The method is not allowed for the requested URL.",
+      "time_ms": 4,
+      "assertions": 1,
+      "assertions_failed": 0,
+      "body": "{\"code\":405,\"data\":null,\"message\":\"The method is not allowed for the requested URL.\"}\n"
+    }
+  ]
+}

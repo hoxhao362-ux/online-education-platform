@@ -1,0 +1,21 @@
+test_01_login_page_elements (__main__.WebUiTest.test_01_login_page_elements)
+TC-W-01 登录页加载：标题、账号、密码、登录按钮正常显示 ... ok
+test_02_login_validation_and_error (__main__.WebUiTest.test_02_login_validation_and_error)
+TC-W-02 登录校验：空账号提示、错误密码提示 ... ok
+test_03_student_login_success (__main__.WebUiTest.test_03_student_login_success)
+TC-W-03 学生正常登录：跳转课程中心并显示姓名与角色 ... ok
+test_04_course_search (__main__.WebUiTest.test_04_course_search)
+TC-W-04 课程搜索：按名称搜索只展示匹配课程，清空后恢复全部 ... ok
+test_05_enroll_course (__main__.WebUiTest.test_05_enroll_course)
+TC-W-05 提交选课：提示选课成功，按钮变为已选 ... ok
+test_06_my_courses (__main__.WebUiTest.test_06_my_courses)
+TC-W-06 我的课程：展示已选课程与成绩状态 ... ok
+test_07_profile_update (__main__.WebUiTest.test_07_profile_update)
+TC-W-07 个人资料：读取当前资料，修改班级并持久化 ... ok
+test_08_logout (__main__.WebUiTest.test_08_logout)
+TC-W-08 退出登录：回到登录页，受保护页面不可直接访问 ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.055s
+
+OK

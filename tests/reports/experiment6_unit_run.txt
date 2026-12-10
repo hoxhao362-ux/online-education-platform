@@ -1,0 +1,171 @@
+test_01_student_login_success (test_auth_service.AuthServiceLoginTest.test_01_student_login_success)
+TC-U-01 学生正常登录：返回 student 角色并写入 Session ... ok
+test_02_teacher_login_success (test_auth_service.AuthServiceLoginTest.test_02_teacher_login_success)
+TC-U-02 教师正常登录：工号小写自动归一化为大写 ... ok
+test_03_login_with_explicit_role (test_auth_service.AuthServiceLoginTest.test_03_login_with_explicit_role)
+TC-U-03 显式指定角色：role=student 时按学生校验 ... ok
+test_04_account_with_spaces_trimmed (test_auth_service.AuthServiceLoginTest.test_04_account_with_spaces_trimmed)
+TC-U-04 账号首尾空格自动去除后可正常登录 ... ok
+test_05_empty_account (test_auth_service.AuthServiceLoginTest.test_05_empty_account)
+TC-U-05 账号为空：提示“账号不能为空”，不写 Session ... ok
+test_06_blank_account (test_auth_service.AuthServiceLoginTest.test_06_blank_account)
+TC-U-06 账号全为空格：与空账号等价，视为非法 ... ok
+test_07_empty_password (test_auth_service.AuthServiceLoginTest.test_07_empty_password)
+TC-U-07 密码为空：提示“密码不能为空” ... ok
+test_08_missing_account_key (test_auth_service.AuthServiceLoginTest.test_08_missing_account_key)
+TC-U-08 请求缺少账号字段：按空值处理 ... ok
+test_09_account_not_exists (test_auth_service.AuthServiceLoginTest.test_09_account_not_exists)
+TC-U-09 账号不存在：401 且提示不暴露账号是否存在 ... ok
+test_10_wrong_password (test_auth_service.AuthServiceLoginTest.test_10_wrong_password)
+TC-U-10 密码错误：与账号不存在返回完全相同的提示 ... ok
+test_11_invalid_role (test_auth_service.AuthServiceLoginTest.test_11_invalid_role)
+TC-U-11 角色非法：只能为 student / teacher ... ok
+test_12_corrupted_password_hash (test_auth_service.AuthServiceLoginTest.test_12_corrupted_password_hash)
+TC-U-12 数据库哈希损坏：校验失败返回 401，不抛底层异常 ... ok
+test_13_account_too_long (test_auth_service.AuthServiceLoginTest.test_13_account_too_long)
+TC-U-13 账号 13 位（上边界外）：长度校验拦截 ... ok
+test_14_account_max_length (test_auth_service.AuthServiceLoginTest.test_14_account_max_length)
+TC-U-14 账号 12 位（上边界）：长度合法，进入业务校验 ... ok
+test_15_password_min_boundary (test_auth_service.AuthServiceLoginTest.test_15_password_min_boundary)
+TC-U-15 密码 1 位（接口层下边界）：长度合法 ... ok
+test_16_password_max_boundary (test_auth_service.AuthServiceLoginTest.test_16_password_max_boundary)
+TC-U-16 密码 32 位（上边界）：合法 ... ok
+test_17_password_too_long (test_auth_service.AuthServiceLoginTest.test_17_password_too_long)
+TC-U-17 密码 33 位（上边界外）：长度校验拦截 ... ok
+test_18_sql_injection_account (test_auth_service.AuthServiceLoginTest.test_18_sql_injection_account)
+TC-U-18 SQL 注入账号：按工号处理且查询落空，返回 401 ... ok
+test_19_non_string_account (test_auth_service.AuthServiceLoginTest.test_19_non_string_account)
+TC-U-19 账号为数字类型：参数类型错误返回 400 ... ok
+test_get_string_boundaries (test_auth_service.SecurityUtilsTest.test_get_string_boundaries)
+TC-U-22 字符串长度边界：1 位合法、超长拦截 ... ok
+test_get_string_optional_missing (test_auth_service.SecurityUtilsTest.test_get_string_optional_missing)
+TC-U-23 可选字段缺省：返回 None 而不是抛异常 ... ok
+test_verify_password_invalid_input (test_auth_service.SecurityUtilsTest.test_verify_password_invalid_input)
+TC-U-21 空密码 / 非法哈希：安全返回 False ... ok
+test_verify_password_roundtrip (test_auth_service.SecurityUtilsTest.test_verify_password_roundtrip)
+TC-U-20 bcrypt 哈希可正确校验，且哈希不含明文 ... ok
+test_01_list_courses_passes_filters (test_course_service.CourseServiceTest.test_01_list_courses_passes_filters)
+TC-U-C01 课程列表：查询条件原样传给 DAO ... ok
+test_02_get_course_success (test_course_service.CourseServiceTest.test_02_get_course_success)
+TC-U-C02 课程详情：课程存在时返回详情 ... ok
+test_03_get_course_not_found (test_course_service.CourseServiceTest.test_03_get_course_not_found)
+TC-U-C03 课程详情：课程不存在返回 404 ... ok
+test_04_get_course_invalid_id (test_course_service.CourseServiceTest.test_04_get_course_invalid_id)
+TC-U-C04 课程详情：非法课程号被格式校验拦截 ... ok
+test_05_list_teacher_courses (test_course_service.CourseServiceTest.test_05_list_teacher_courses)
+TC-U-C05 教师本人课程：包含已下架课程 ... ok
+test_06_create_course_success (test_course_service.CourseServiceTest.test_06_create_course_success)
+TC-U-C06 新增课程：教师身份写入、默认开课状态、提交事务 ... ok
+test_07_create_course_duplicate (test_course_service.CourseServiceTest.test_07_create_course_duplicate)
+TC-U-C07 新增课程：课程号已存在返回 409 ... ok
+test_08_create_course_credit_min_boundary (test_course_service.CourseServiceTest.test_08_create_course_credit_min_boundary)
+TC-U-C08 学分下边界 0.1：合法 ... ok
+test_09_create_course_credit_below_min (test_course_service.CourseServiceTest.test_09_create_course_credit_below_min)
+TC-U-C09 学分 0（下边界外）：返回 400 ... ok
+test_10_create_course_credit_above_max (test_course_service.CourseServiceTest.test_10_create_course_credit_above_max)
+TC-U-C10 学分 10.1（上边界外）：返回 400 ... ok
+test_11_create_course_hours_below_min (test_course_service.CourseServiceTest.test_11_create_course_hours_below_min)
+TC-U-C11 学时 0（下边界外）：返回 400 ... ok
+test_12_create_course_hours_above_max (test_course_service.CourseServiceTest.test_12_create_course_hours_above_max)
+TC-U-C12 学时 1001（上边界外）：返回 400 ... ok
+test_13_create_course_invalid_type (test_course_service.CourseServiceTest.test_13_create_course_invalid_type)
+TC-U-C13 课程类型非法：返回 400 ... ok
+test_14_create_course_prereq_self (test_course_service.CourseServiceTest.test_14_create_course_prereq_self)
+TC-U-C14 先修课程为自身：返回 400 ... ok
+test_15_create_course_prereq_missing (test_course_service.CourseServiceTest.test_15_create_course_prereq_missing)
+TC-U-C15 先修课程不存在：返回 404 ... ok
+test_16_create_course_status_zero (test_course_service.CourseServiceTest.test_16_create_course_status_zero)
+TC-U-C16 新增下架课程：status=0 合法 ... ok
+test_17_update_course_success (test_course_service.CourseServiceTest.test_17_update_course_success)
+TC-U-C17 编辑本人课程：只更新提交的字段 ... ok
+test_18_update_course_not_found (test_course_service.CourseServiceTest.test_18_update_course_not_found)
+TC-U-C18 编辑不存在课程：返回 404 ... ok
+test_19_update_course_not_owner (test_course_service.CourseServiceTest.test_19_update_course_not_owner)
+TC-U-C19 编辑他人课程：返回 403 ... ok
+test_20_update_course_empty_fields (test_course_service.CourseServiceTest.test_20_update_course_empty_fields)
+TC-U-C20 编辑课程未提交任何字段：返回 400 ... ok
+test_21_update_course_invalid_type (test_course_service.CourseServiceTest.test_21_update_course_invalid_type)
+TC-U-C21 编辑课程类型非法：返回 400 ... ok
+test_22_update_course_prereq_self (test_course_service.CourseServiceTest.test_22_update_course_prereq_self)
+TC-U-C22 编辑时先修课设为自身：返回 400 ... ok
+test_23_delete_course_success (test_course_service.CourseServiceTest.test_23_delete_course_success)
+TC-U-C23 删除无选课记录的本人课程：成功 ... ok
+test_24_delete_course_not_found (test_course_service.CourseServiceTest.test_24_delete_course_not_found)
+TC-U-C24 删除不存在课程：返回 404 ... ok
+test_25_delete_course_not_owner (test_course_service.CourseServiceTest.test_25_delete_course_not_owner)
+TC-U-C25 删除他人课程：返回 403 ... ok
+test_26_delete_course_with_scores (test_course_service.CourseServiceTest.test_26_delete_course_with_scores)
+TC-U-C26 删除已有选课/成绩的课程：返回 409 ... ok
+test_27_delete_course_referenced_as_prereq (test_course_service.CourseServiceTest.test_27_delete_course_referenced_as_prereq)
+TC-U-C27 删除已被设为先修课的课程：返回 409 ... ok
+test_01_enroll_success_default_term (test_enrollment_service.EnrollmentServiceTest.test_01_enroll_success_default_term)
+TC-U-E01 正常选课：学期与考试类型取配置默认值 ... ok
+test_02_enroll_explicit_term_and_exam (test_enrollment_service.EnrollmentServiceTest.test_02_enroll_explicit_term_and_exam)
+TC-U-E02 显式指定学期与考试类型：按传入值写入 ... ok
+test_03_enroll_course_not_found (test_enrollment_service.EnrollmentServiceTest.test_03_enroll_course_not_found)
+TC-U-E03 选课课程不存在：返回 404 ... ok
+test_04_enroll_closed_course (test_enrollment_service.EnrollmentServiceTest.test_04_enroll_closed_course)
+TC-U-E04 选课已下架课程：返回 400 ... ok
+test_05_enroll_duplicate (test_enrollment_service.EnrollmentServiceTest.test_05_enroll_duplicate)
+TC-U-E05 同一学期重复选课：返回 409 ... ok
+test_06_enroll_invalid_course_id (test_enrollment_service.EnrollmentServiceTest.test_06_enroll_invalid_course_id)
+TC-U-E06 课程号格式非法：返回 400 ... ok
+test_07_enroll_missing_course_id (test_enrollment_service.EnrollmentServiceTest.test_07_enroll_missing_course_id)
+TC-U-E07 缺少课程号：返回 400 ... ok
+test_08_enroll_invalid_term (test_enrollment_service.EnrollmentServiceTest.test_08_enroll_invalid_term)
+TC-U-E08 学期格式非法：返回 400 ... ok
+test_09_enroll_invalid_exam_type (test_enrollment_service.EnrollmentServiceTest.test_09_enroll_invalid_exam_type)
+TC-U-E09 考试类型非法：返回 400 ... ok
+test_10_list_my_courses (test_enrollment_service.EnrollmentServiceTest.test_10_list_my_courses)
+TC-U-E10 查询本人已选课程：直接返回 DAO 结果 ... ok
+test_method_not_allowed_chinese (test_regression_defects.HttpMessageRegressionTest.test_method_not_allowed_chinese)
+不支持的请求方法：405 中文提示 ... ok
+test_unknown_route_chinese (test_regression_defects.HttpMessageRegressionTest.test_unknown_route_chinese)
+不存在的路由：404 中文提示 ... ok
+test_disabled_student_cannot_login (test_regression_defects.LoginStatusRegressionTest.test_disabled_student_cannot_login)
+学籍状态为 2 的学生登录：返回 401 ... ok
+test_duplicate_email_returns_409 (test_regression_defects.ProfileEmailRegressionTest.test_duplicate_email_returns_409)
+修改为他人邮箱：返回 409，且不执行更新 ... ok
+test_same_email_allowed (test_regression_defects.ProfileEmailRegressionTest.test_same_email_allowed)
+修改为本人当前邮箱：允许保存 ... ok
+test_01_record_score_success (test_score_service.ScoreServiceTest.test_01_record_score_success)
+TC-U-S01 正常录入：更新记录并返回最新成绩 ... ok
+test_02_record_score_course_not_found (test_score_service.ScoreServiceTest.test_02_record_score_course_not_found)
+TC-U-S02 课程不存在：返回 404 ... ok
+test_03_record_score_not_owner (test_score_service.ScoreServiceTest.test_03_record_score_not_owner)
+TC-U-S03 非本人课程录入：返回 403 ... ok
+test_04_record_score_student_not_found (test_score_service.ScoreServiceTest.test_04_record_score_student_not_found)
+TC-U-S04 学生不存在：返回 404 ... ok
+test_05_record_score_not_selected (test_score_service.ScoreServiceTest.test_05_record_score_not_selected)
+TC-U-S05 学生未选课：返回 400 ... ok
+test_06_record_score_already_scored (test_score_service.ScoreServiceTest.test_06_record_score_already_scored)
+TC-U-S06 成绩已录入：返回 409 ... ok
+test_07_record_score_below_zero (test_score_service.ScoreServiceTest.test_07_record_score_below_zero)
+TC-U-S07 分数 -1（下边界外）：返回 400 ... ok
+test_08_record_score_above_hundred (test_score_service.ScoreServiceTest.test_08_record_score_above_hundred)
+TC-U-S08 分数 101（上边界外）：返回 400 ... ok
+test_09_record_score_boundary_values (test_score_service.ScoreServiceTest.test_09_record_score_boundary_values)
+TC-U-S09 分数 0 与 100（边界）：合法 ... ok
+test_10_record_score_invalid_term (test_score_service.ScoreServiceTest.test_10_record_score_invalid_term)
+TC-U-S10 学期格式非法：返回 400 ... ok
+test_11_update_score_success (test_score_service.ScoreServiceTest.test_11_update_score_success)
+TC-U-S11 修改成绩：记录存在且已录入时成功 ... ok
+test_12_update_score_record_not_found (test_score_service.ScoreServiceTest.test_12_update_score_record_not_found)
+TC-U-S12 修改不存在的记录：返回 404 ... ok
+test_13_update_score_not_scored_yet (test_score_service.ScoreServiceTest.test_13_update_score_not_scored_yet)
+TC-U-S13 修改尚未录入成绩的记录：返回 400 ... ok
+test_14_update_score_not_owner (test_score_service.ScoreServiceTest.test_14_update_score_not_owner)
+TC-U-S14 修改非本人课程成绩：返回 403 ... ok
+test_15_list_my_scores (test_score_service.ScoreServiceTest.test_15_list_my_scores)
+TC-U-S15 学生成绩单：返回本人记录 ... ok
+test_16_list_course_scores_success (test_score_service.ScoreServiceTest.test_16_list_course_scores_success)
+TC-U-S16 教师课程统计：平均/最高/最低分保留两位小数 ... ok
+test_17_list_course_scores_not_owner (test_score_service.ScoreServiceTest.test_17_list_course_scores_not_owner)
+TC-U-S17 查看非本人课程统计：返回 403 ... ok
+test_18_list_course_scores_invalid_term (test_score_service.ScoreServiceTest.test_18_list_course_scores_invalid_term)
+TC-U-S18 课程统计学期非法：返回 400 ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 5.184s
+
+OK

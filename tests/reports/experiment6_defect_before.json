@@ -1,0 +1,22 @@
+{
+  "DEF-06-02 停用学生登录": {
+    "request": "POST /api/auth/login {account: 202301019999}",
+    "status": 200,
+    "message": "登录成功"
+  },
+  "DEF-06-01 资料修改重复邮箱": {
+    "request": "PUT /api/auth/profile {email: zhaomin@stu.wit.edu.cn}",
+    "status": 500,
+    "message": "服务器内部错误，请稍后重试"
+  },
+  "DEF-06-03 405 提示文案": {
+    "request": "PATCH /api/courses",
+    "status": 405,
+    "message": "The method is not allowed for the requested URL."
+  },
+  "DEF-06-04 404 提示文案": {
+    "request": "GET /api/not-exists",
+    "status": 404,
+    "message": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."
+  }
+}

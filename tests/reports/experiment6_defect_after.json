@@ -1,0 +1,22 @@
+{
+  "DEF-06-02 停用学生登录": {
+    "request": "POST /api/auth/login {account: 202301019999}",
+    "status": 401,
+    "message": "账号已被停用，请联系管理员"
+  },
+  "DEF-06-01 资料修改重复邮箱": {
+    "request": "PUT /api/auth/profile {email: zhaomin@stu.wit.edu.cn}",
+    "status": 409,
+    "message": "该邮箱已被使用"
+  },
+  "DEF-06-03 405 提示文案": {
+    "request": "PATCH /api/courses",
+    "status": 405,
+    "message": "请求方法不允许"
+  },
+  "DEF-06-04 404 提示文案": {
+    "request": "GET /api/not-exists",
+    "status": 404,
+    "message": "请求的资源不存在"
+  }
+}

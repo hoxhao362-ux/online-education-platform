@@ -1,0 +1,1239 @@
+{
+  "total_requests": 54,
+  "total_assertions": 166,
+  "total_failures": 0,
+  "duration_ms": 1802,
+  "avg_ms": 33.4,
+  "min_ms": 3,
+  "max_ms": 229,
+  "status_distribution": {
+    "200": 20,
+    "201": 6,
+    "400": 7,
+    "401": 4,
+    "403": 7,
+    "404": 3,
+    "405": 1,
+    "409": 6
+  },
+  "folders": [
+    {
+      "name": "01 健康检查与匿名访问",
+      "requests": 12,
+      "assertions": 39,
+      "failed": 0,
+      "avg_ms": 25.1,
+      "results": [
+        {
+          "name": "API-01 健康检查",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 31,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-02 未登录查询资料",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 401,
+          "time_ms": 5,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-03 密码错误登录",
+          "folder": "01 健康检查与匿名访问",
+          "method": "POST",
+          "status": 401,
+          "time_ms": 229,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-04 空账号登录",
+          "folder": "01 健康检查与匿名访问",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-05 非法角色登录",
+          "folder": "01 健康检查与匿名访问",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 5,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-06 SQL 注入登录",
+          "folder": "01 健康检查与匿名访问",
+          "method": "POST",
+          "status": 401,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-07 公开课程列表",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 5,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-08 课程关键词搜索",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 5,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-09 课程详情",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 5,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-10 课程不存在",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 404,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-11 不支持的请求方法",
+          "folder": "01 健康检查与匿名访问",
+          "method": "PATCH",
+          "status": 405,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-12 不存在的路由",
+          "folder": "01 健康检查与匿名访问",
+          "method": "GET",
+          "status": 404,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "02 学生与教师注册",
+      "requests": 4,
+      "assertions": 12,
+      "failed": 0,
+      "avg_ms": 115.5,
+      "results": [
+        {
+          "name": "API-13 学生注册成功",
+          "folder": "02 学生与教师注册",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 228,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-14 重复学号注册",
+          "folder": "02 学生与教师注册",
+          "method": "POST",
+          "status": 409,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-15 弱密码注册",
+          "folder": "02 学生与教师注册",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-16 教师注册成功",
+          "folder": "02 学生与教师注册",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 228,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "03 教师登录与课程管理",
+      "requests": 11,
+      "assertions": 34,
+      "failed": 0,
+      "avg_ms": 24.1,
+      "results": [
+        {
+          "name": "API-17 教师登录",
+          "folder": "03 教师登录与课程管理",
+          "method": "POST",
+          "status": 200,
+          "time_ms": 229,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-18 教师查询本人资料",
+          "folder": "03 教师登录与课程管理",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-19 教师本人课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-20 新增课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 3,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-21 重复新增课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "POST",
+          "status": 409,
+          "time_ms": 5,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-22 非法学分",
+          "folder": "03 教师登录与课程管理",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-23 新增下架课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-24 编辑本人课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "PUT",
+          "status": 200,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-25 删除无记录课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "DELETE",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-26 删除有成绩课程",
+          "folder": "03 教师登录与课程管理",
+          "method": "DELETE",
+          "status": 409,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-27 查询下架课程详情",
+          "folder": "03 教师登录与课程管理",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "04 教师越权与学生选课",
+      "requests": 15,
+      "assertions": 44,
+      "failed": 0,
+      "avg_ms": 33.4,
+      "results": [
+        {
+          "name": "API-28 第二位教师登录",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 200,
+          "time_ms": 228,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-29 修改他人课程",
+          "folder": "04 教师越权与学生选课",
+          "method": "PUT",
+          "status": 403,
+          "time_ms": 5,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-30 录入他人课程成绩",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 403,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-31 学生登录",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 200,
+          "time_ms": 228,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-32 学生访问教师课程接口",
+          "folder": "04 教师越权与学生选课",
+          "method": "GET",
+          "status": 403,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-33 学生新增课程",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 403,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-34 学生选课成功",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-35 重复选课",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 409,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-36 选已下架课程",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-37 选不存在课程",
+          "folder": "04 教师越权与学生选课",
+          "method": "POST",
+          "status": 404,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-38 我的已选课程",
+          "folder": "04 教师越权与学生选课",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-39 我的成绩单",
+          "folder": "04 教师越权与学生选课",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-40 学生查看课程统计",
+          "folder": "04 教师越权与学生选课",
+          "method": "GET",
+          "status": 403,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-41 学生修改资料",
+          "folder": "04 教师越权与学生选课",
+          "method": "PUT",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-42 资料修改重复邮箱",
+          "folder": "04 教师越权与学生选课",
+          "method": "PUT",
+          "status": 409,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "05 成绩管理与回归",
+      "requests": 9,
+      "assertions": 27,
+      "failed": 0,
+      "avg_ms": 29.2,
+      "results": [
+        {
+          "name": "API-43 教师重新登录",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 200,
+          "time_ms": 228,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-44 录入成绩",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 201,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-45 重复录入成绩",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 409,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-46 未选课学生录入",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-47 非本人课程录入",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 403,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-48 分数越界",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 400,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-49 修改成绩",
+          "folder": "05 成绩管理与回归",
+          "method": "PUT",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-50 课程成绩统计",
+          "folder": "05 成绩管理与回归",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 7,
+          "assertions": 4,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-51 教师调用学生选课接口",
+          "folder": "05 成绩管理与回归",
+          "method": "POST",
+          "status": 403,
+          "time_ms": 4,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "06 登出与安全响应",
+      "requests": 3,
+      "assertions": 10,
+      "failed": 0,
+      "avg_ms": 3.3,
+      "results": [
+        {
+          "name": "API-52 退出登录",
+          "folder": "06 登出与安全响应",
+          "method": "POST",
+          "status": 200,
+          "time_ms": 4,
+          "assertions": 2,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-53 登出后查询资料",
+          "folder": "06 登出与安全响应",
+          "method": "GET",
+          "status": 401,
+          "time_ms": 3,
+          "assertions": 3,
+          "failed": 0,
+          "body": ""
+        },
+        {
+          "name": "API-54 安全响应头",
+          "folder": "06 登出与安全响应",
+          "method": "GET",
+          "status": 200,
+          "time_ms": 3,
+          "assertions": 5,
+          "failed": 0,
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "slowest": [
+    {
+      "name": "API-03 密码错误登录",
+      "folder": "01 健康检查与匿名访问",
+      "method": "POST",
+      "status": 401,
+      "time_ms": 229,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-17 教师登录",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 229,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-13 学生注册成功",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 228,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-16 教师注册成功",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-28 第二位教师登录",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-31 学生登录",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-43 教师重新登录",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-01 健康检查",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 31,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    }
+  ],
+  "items": [
+    {
+      "name": "API-01 健康检查",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 31,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-02 未登录查询资料",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 401,
+      "time_ms": 5,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-03 密码错误登录",
+      "folder": "01 健康检查与匿名访问",
+      "method": "POST",
+      "status": 401,
+      "time_ms": 229,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-04 空账号登录",
+      "folder": "01 健康检查与匿名访问",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-05 非法角色登录",
+      "folder": "01 健康检查与匿名访问",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 5,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-06 SQL 注入登录",
+      "folder": "01 健康检查与匿名访问",
+      "method": "POST",
+      "status": 401,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-07 公开课程列表",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 5,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-08 课程关键词搜索",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 5,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-09 课程详情",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 5,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-10 课程不存在",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 404,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-11 不支持的请求方法",
+      "folder": "01 健康检查与匿名访问",
+      "method": "PATCH",
+      "status": 405,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-12 不存在的路由",
+      "folder": "01 健康检查与匿名访问",
+      "method": "GET",
+      "status": 404,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-13 学生注册成功",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 228,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-14 重复学号注册",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 409,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-15 弱密码注册",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-16 教师注册成功",
+      "folder": "02 学生与教师注册",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-17 教师登录",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 229,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-18 教师查询本人资料",
+      "folder": "03 教师登录与课程管理",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-19 教师本人课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-20 新增课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 3,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-21 重复新增课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 409,
+      "time_ms": 5,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-22 非法学分",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-23 新增下架课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-24 编辑本人课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "PUT",
+      "status": 200,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-25 删除无记录课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "DELETE",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-26 删除有成绩课程",
+      "folder": "03 教师登录与课程管理",
+      "method": "DELETE",
+      "status": 409,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-27 查询下架课程详情",
+      "folder": "03 教师登录与课程管理",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-28 第二位教师登录",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-29 修改他人课程",
+      "folder": "04 教师越权与学生选课",
+      "method": "PUT",
+      "status": 403,
+      "time_ms": 5,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-30 录入他人课程成绩",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 403,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-31 学生登录",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-32 学生访问教师课程接口",
+      "folder": "04 教师越权与学生选课",
+      "method": "GET",
+      "status": 403,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-33 学生新增课程",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 403,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-34 学生选课成功",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-35 重复选课",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 409,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-36 选已下架课程",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-37 选不存在课程",
+      "folder": "04 教师越权与学生选课",
+      "method": "POST",
+      "status": 404,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-38 我的已选课程",
+      "folder": "04 教师越权与学生选课",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-39 我的成绩单",
+      "folder": "04 教师越权与学生选课",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-40 学生查看课程统计",
+      "folder": "04 教师越权与学生选课",
+      "method": "GET",
+      "status": 403,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-41 学生修改资料",
+      "folder": "04 教师越权与学生选课",
+      "method": "PUT",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-42 资料修改重复邮箱",
+      "folder": "04 教师越权与学生选课",
+      "method": "PUT",
+      "status": 409,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-43 教师重新登录",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 228,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-44 录入成绩",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 201,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-45 重复录入成绩",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 409,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-46 未选课学生录入",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-47 非本人课程录入",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 403,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-48 分数越界",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 400,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-49 修改成绩",
+      "folder": "05 成绩管理与回归",
+      "method": "PUT",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-50 课程成绩统计",
+      "folder": "05 成绩管理与回归",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 7,
+      "assertions": 4,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-51 教师调用学生选课接口",
+      "folder": "05 成绩管理与回归",
+      "method": "POST",
+      "status": 403,
+      "time_ms": 4,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-52 退出登录",
+      "folder": "06 登出与安全响应",
+      "method": "POST",
+      "status": 200,
+      "time_ms": 4,
+      "assertions": 2,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-53 登出后查询资料",
+      "folder": "06 登出与安全响应",
+      "method": "GET",
+      "status": 401,
+      "time_ms": 3,
+      "assertions": 3,
+      "failed": 0,
+      "body": ""
+    },
+    {
+      "name": "API-54 安全响应头",
+      "folder": "06 登出与安全响应",
+      "method": "GET",
+      "status": 200,
+      "time_ms": 3,
+      "assertions": 5,
+      "failed": 0,
+      "body": ""
+    }
+  ]
+}

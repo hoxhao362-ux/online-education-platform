@@ -1,0 +1,15 @@
+test_method_not_allowed_chinese (tests.unit.test_regression_defects.HttpMessageRegressionTest.test_method_not_allowed_chinese)
+不支持的请求方法：405 中文提示 ... ok
+test_unknown_route_chinese (tests.unit.test_regression_defects.HttpMessageRegressionTest.test_unknown_route_chinese)
+不存在的路由：404 中文提示 ... ok
+test_disabled_student_cannot_login (tests.unit.test_regression_defects.LoginStatusRegressionTest.test_disabled_student_cannot_login)
+学籍状态为 2 的学生登录：返回 401 ... ok
+test_duplicate_email_returns_409 (tests.unit.test_regression_defects.ProfileEmailRegressionTest.test_duplicate_email_returns_409)
+修改为他人邮箱：返回 409，且不执行更新 ... ok
+test_same_email_allowed (tests.unit.test_regression_defects.ProfileEmailRegressionTest.test_same_email_allowed)
+修改为本人当前邮箱：允许保存 ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.572s
+
+OK

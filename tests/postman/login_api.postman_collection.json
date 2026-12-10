@@ -1,0 +1,402 @@
+{
+  "info": {
+    "name": "在线教育平台-登录接口测试",
+    "_postman_id": "a5f0c9d2-8e41-4f7a-9c3b-6d2e1f0a7b55",
+    "description": "实验五 登录 REST API 接口测试集合。覆盖正常登录、空值、账号不存在、密码错误、角色非法、长度边界、SQL 注入、非 JSON、方法不允许与登录态查询。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:5000" },
+    { "key": "studentId", "value": "202301010002" },
+    { "key": "teacherId", "value": "T2001" },
+    { "key": "password", "value": "123456" }
+  ],
+  "item": [
+    {
+      "name": "API-01 未登录查询资料",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 401', () => pm.response.to.have.status(401));",
+              "pm.test('提示请先登录', () => pm.expect(pm.response.json().message).to.eql('请先登录'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 学生正常登录",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('角色为学生', () => pm.expect(body.data.role).to.eql('student'));",
+              "pm.test('返回姓名赵敏', () => pm.expect(body.data.user.name).to.eql('赵敏'));",
+              "pm.test('响应不含密码哈希', () => pm.expect(pm.response.text()).to.not.include('password_hash'));",
+              "pm.test('禁止缓存', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 登录后查询本人资料",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', () => pm.response.to.have.status(200));",
+              "pm.test('角色与登录一致', () => pm.expect(pm.response.json().data.role).to.eql('student'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 教师登录（工号小写）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"t2001\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('角色为教师', () => pm.expect(body.data.role).to.eql('teacher'));",
+              "pm.test('工号归一化为大写', () => pm.expect(body.data.user.teacher_id).to.eql('T2001'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 账号为空",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示账号不能为空', () => pm.expect(pm.response.json().message).to.eql('账号不能为空'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 密码为空",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示密码不能为空', () => pm.expect(pm.response.json().message).to.eql('密码不能为空'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 缺少密码字段",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示密码不能为空', () => pm.expect(pm.response.json().message).to.eql('密码不能为空'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-08 账号不存在",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"202301019999\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 401', () => pm.response.to.have.status(401));",
+              "pm.test('统一提示账号或密码错误', () => pm.expect(pm.response.json().message).to.eql('账号或密码错误'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-09 密码错误",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"wrong123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 401', () => pm.response.to.have.status(401));",
+              "pm.test('与账号不存在提示一致', () => pm.expect(pm.response.json().message).to.eql('账号或密码错误'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-10 角色非法",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"admin\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示角色非法', () => pm.expect(pm.response.json().message).to.eql('角色只能为 student 或 teacher'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-11 账号超长（13 位）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"2023010100020\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示长度范围', () => pm.expect(pm.response.json().message).to.include('1~12'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-12 密码超长（33 位）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"a1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示长度范围', () => pm.expect(pm.response.json().message).to.include('1~32'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-13 账号类型错误（数字）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": 202301010002,\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示必须为字符串', () => pm.expect(pm.response.json().message).to.eql('账号必须为字符串'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-14 SQL 注入账号",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"' OR 1=1--\",\n  \"password\": \"x\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 401', () => pm.response.to.have.status(401));",
+              "pm.test('未泄露数据库信息', () => pm.expect(pm.response.text()).to.not.include('SELECT'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-15 非 JSON 请求体",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": { "mode": "raw", "raw": "account=202301010002&password=123456" },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 400', () => pm.response.to.have.status(400));",
+              "pm.test('提示请求体必须为 JSON 对象', () => pm.expect(pm.response.json().message).to.eql('请求体必须为 JSON 对象'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-16 请求方法不允许",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 405', () => pm.response.to.have.status(405));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

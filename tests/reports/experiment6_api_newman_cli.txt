@@ -1,0 +1,357 @@
+newman
+
+在线教育平台-实验六全量接口测试
+
+□ 01 健康检查与匿名访问
+└ API-01 健康检查
+  GET http://127.0.0.1:5000/api/health [200 OK, 356B, 31ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  数据库已连接
+
+└ API-02 未登录查询资料
+  GET http://127.0.0.1:5000/api/auth/me [401 UNAUTHORIZED, 351B, 5ms]
+  √  HTTP 状态码 401
+  √  业务码 401
+  √  提示文案
+
+└ API-03 密码错误登录
+  POST http://127.0.0.1:5000/api/auth/login [401 UNAUTHORIZED, 346B, 229ms]
+  √  HTTP 状态码 401
+  √  业务码 401
+  √  提示文案
+
+└ API-04 空账号登录
+  POST http://127.0.0.1:5000/api/auth/login [400 BAD REQUEST, 342B, 3ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示文案
+
+└ API-05 非法角色登录
+  POST http://127.0.0.1:5000/api/auth/login [400 BAD REQUEST, 359B, 5ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示文案
+
+└ API-06 SQL 注入登录
+  POST http://127.0.0.1:5000/api/auth/login [401 UNAUTHORIZED, 346B, 4ms]
+  √  HTTP 状态码 401
+  √  业务码 401
+  √  不泄露密码哈希
+
+└ API-07 公开课程列表
+  GET http://127.0.0.1:5000/api/courses [200 OK, 986B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  只返回开放课程
+  √  不包含下架课程 C004
+  √  禁止缓存接口数据
+
+└ API-08 课程关键词搜索
+  GET http://127.0.0.1:5000/api/courses?status=1&keyword=数据结构 [200 OK, 533B, 5ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  命中 1 门课程
+  √  课程号正确
+
+└ API-09 课程详情
+  GET http://127.0.0.1:5000/api/courses/C001 [200 OK, 543B, 5ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  课程名称正确
+
+└ API-10 课程不存在
+  GET http://127.0.0.1:5000/api/courses/C404 [404 NOT FOUND, 337B, 3ms]
+  √  HTTP 状态码 404
+  √  业务码 404
+  √  提示文案
+
+└ API-11 不支持的请求方法
+  PATCH http://127.0.0.1:5000/api/courses [405 METHOD NOT ALLOWED, 352B, 3ms]
+  √  HTTP 状态码 405
+  √  业务码 405
+  √  提示文案
+
+└ API-12 不存在的路由
+  GET http://127.0.0.1:5000/api/not-exists [404 NOT FOUND, 346B, 4ms]
+  √  HTTP 状态码 404
+  √  业务码 404
+  √  提示文案
+
+□ 02 学生与教师注册
+└ API-13 学生注册成功
+  POST http://127.0.0.1:5000/api/auth/student/register [201 CREATED, 563B, 228ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+  √  学号正确
+  √  不返回密码哈希
+
+└ API-14 重复学号注册
+  POST http://127.0.0.1:5000/api/auth/student/register [409 CONFLICT, 357B, 3ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+└ API-15 弱密码注册
+  POST http://127.0.0.1:5000/api/auth/student/register [400 BAD REQUEST, 363B, 3ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示文案
+
+└ API-16 教师注册成功
+  POST http://127.0.0.1:5000/api/auth/teacher/register [201 CREATED, 524B, 228ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+
+□ 03 教师登录与课程管理
+└ API-17 教师登录
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 723B, 229ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  角色为教师
+  √  姓名为张伟
+
+└ API-18 教师查询本人资料
+  GET http://127.0.0.1:5000/api/auth/me [200 OK, 546B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  角色为教师
+
+└ API-19 教师本人课程
+  GET http://127.0.0.1:5000/api/courses/mine [200 OK, 772B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  包含 C001 与 C003
+
+└ API-20 新增课程
+  POST http://127.0.0.1:5000/api/courses [201 CREATED, 561B, 3ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+  √  归属当前教师
+  √  默认开课状态
+
+└ API-21 重复新增课程
+  POST http://127.0.0.1:5000/api/courses [409 CONFLICT, 353B, 5ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+└ API-22 非法学分
+  POST http://127.0.0.1:5000/api/courses [400 BAD REQUEST, 359B, 4ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示学分范围
+
+└ API-23 新增下架课程
+  POST http://127.0.0.1:5000/api/courses [201 CREATED, 551B, 3ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+  √  状态为下架
+
+└ API-24 编辑本人课程
+  PUT http://127.0.0.1:5000/api/courses/C900 [200 OK, 556B, 3ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  学分已更新
+
+└ API-25 删除无记录课程
+  DELETE http://127.0.0.1:5000/api/courses/C900 [200 OK, 363B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+
+└ API-26 删除有成绩课程
+  DELETE http://127.0.0.1:5000/api/courses/C001 [409 CONFLICT, 411B, 3ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+└ API-27 查询下架课程详情
+  GET http://127.0.0.1:5000/api/courses/C905 [200 OK, 521B, 3ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  状态为下架
+
+□ 04 教师越权与学生选课
+└ API-28 第二位教师登录
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 722B, 228ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+
+└ API-29 修改他人课程
+  PUT http://127.0.0.1:5000/api/courses/C905 [403 FORBIDDEN, 369B, 5ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-30 录入他人课程成绩
+  POST http://127.0.0.1:5000/api/scores [403 FORBIDDEN, 375B, 3ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-31 学生登录
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 763B, 228ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  角色为学生
+  √  不返回密码哈希
+
+└ API-32 学生访问教师课程接口
+  GET http://127.0.0.1:5000/api/courses/mine [403 FORBIDDEN, 363B, 3ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-33 学生新增课程
+  POST http://127.0.0.1:5000/api/courses [403 FORBIDDEN, 363B, 3ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-34 学生选课成功
+  POST http://127.0.0.1:5000/api/enrollments [201 CREATED, 496B, 3ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+  √  成绩初始为空
+
+└ API-35 重复选课
+  POST http://127.0.0.1:5000/api/enrollments [409 CONFLICT, 383B, 3ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+└ API-36 选已下架课程
+  POST http://127.0.0.1:5000/api/enrollments [400 BAD REQUEST, 371B, 4ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示文案
+
+└ API-37 选不存在课程
+  POST http://127.0.0.1:5000/api/enrollments [404 NOT FOUND, 351B, 4ms]
+  √  HTTP 状态码 404
+  √  业务码 404
+  √  提示文案
+
+└ API-38 我的已选课程
+  GET http://127.0.0.1:5000/api/enrollments/mine [200 OK, 931B, 3ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  包含 C003
+
+└ API-39 我的成绩单
+  GET http://127.0.0.1:5000/api/scores/mine [200 OK, 1.24kB, 3ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  返回数组
+
+└ API-40 学生查看课程统计
+  GET http://127.0.0.1:5000/api/scores/course/C003 [403 FORBIDDEN, 363B, 4ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-41 学生修改资料
+  PUT http://127.0.0.1:5000/api/auth/profile [200 OK, 591B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+
+└ API-42 资料修改重复邮箱
+  PUT http://127.0.0.1:5000/api/auth/profile [409 CONFLICT, 356B, 3ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+□ 05 成绩管理与回归
+└ API-43 教师重新登录
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 723B, 228ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+
+└ API-44 录入成绩
+  POST http://127.0.0.1:5000/api/scores [201 CREATED, 537B, 4ms]
+  √  HTTP 状态码 201
+  √  业务码 201
+  √  分数为 90
+
+└ API-45 重复录入成绩
+  POST http://127.0.0.1:5000/api/scores [409 CONFLICT, 377B, 4ms]
+  √  HTTP 状态码 409
+  √  业务码 409
+  √  提示文案
+
+└ API-46 未选课学生录入
+  POST http://127.0.0.1:5000/api/scores [400 BAD REQUEST, 386B, 4ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示文案
+
+└ API-47 非本人课程录入
+  POST http://127.0.0.1:5000/api/scores [403 FORBIDDEN, 375B, 4ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+└ API-48 分数越界
+  POST http://127.0.0.1:5000/api/scores [400 BAD REQUEST, 360B, 4ms]
+  √  HTTP 状态码 400
+  √  业务码 400
+  √  提示分数范围
+
+└ API-49 修改成绩
+  PUT http://127.0.0.1:5000/api/scores [200 OK, 519B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  分数为 95
+
+└ API-50 课程成绩统计
+  GET http://127.0.0.1:5000/api/scores/course/C003?term=2025-2026-1 [200 OK, 934B, 7ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  选课人数不少于 2
+  √  平均分为 95
+
+└ API-51 教师调用学生选课接口
+  POST http://127.0.0.1:5000/api/enrollments [403 FORBIDDEN, 363B, 4ms]
+  √  HTTP 状态码 403
+  √  业务码 403
+  √  提示文案
+
+□ 06 登出与安全响应
+└ API-52 退出登录
+  POST http://127.0.0.1:5000/api/auth/logout [200 OK, 448B, 4ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+
+└ API-53 登出后查询资料
+  GET http://127.0.0.1:5000/api/auth/me [401 UNAUTHORIZED, 351B, 3ms]
+  √  HTTP 状态码 401
+  √  业务码 401
+  √  提示文案
+
+└ API-54 安全响应头
+  GET http://127.0.0.1:5000/api/courses [200 OK, 986B, 3ms]
+  √  HTTP 状态码 200
+  √  业务码 200
+  √  X-Content-Type-Options
+  √  X-Frame-Options
+  √  Referrer-Policy
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                54 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                54 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               166 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 6.2s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.57kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 33ms [min: 3ms, max: 229ms, s.d.: 75ms] │
+└────────────────────────────────────────────────────────────────┘

@@ -43,20 +43,33 @@ def create_app(config_class=Config) -> Flask:
 
 
 def _register_blueprints(app: Flask):
-    """注册各模块控制器蓝图"""
+    """注册各模块控制器蓝图与 Web 页面蓝图"""
     from app.controller.auth_controller import auth_bp
     from app.controller.course_controller import course_bp
     from app.controller.enrollment_controller import enrollment_bp
     from app.controller.score_controller import score_bp
+    from app.web import web_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(course_bp)
     app.register_blueprint(enrollment_bp)
     app.register_blueprint(score_bp)
+    app.register_blueprint(web_bp)
 
 
 def _register_error_handlers(app: Flask):
     """统一异常处理：业务异常返回友好提示，未知异常不暴露底层细节"""
+
+    # 缺陷修复 DEF-06-03/04：HTTP 异常统一使用中文提示，避免直接返回英文描述
+    http_messages = {
+        400: "请求参数错误",
+        401: "请先登录",
+        403: "没有操作权限",
+        404: "请求的资源不存在",
+        405: "请求方法不允许",
+        409: "数据状态冲突",
+        500: "服务器内部错误",
+    }
 
     @app.errorhandler(BusinessException)
     def handle_business_exception(error: BusinessException):
@@ -64,7 +77,8 @@ def _register_error_handlers(app: Flask):
 
     @app.errorhandler(HTTPException)
     def handle_http_exception(error: HTTPException):
-        return fail(error.description or "请求错误", error.code or 500)
+        message = http_messages.get(error.code, error.description or "请求错误")
+        return fail(message, error.code or 500)
 
     @app.errorhandler(Exception)
     def handle_unknown_exception(error: Exception):

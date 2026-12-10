@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}我的课程 - 在线教育平台{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>我的课程</h1>
+    <p class="muted">查看本人已选课程与成绩录入状态。</p>
+  </div>
+</section>
+
+<p id="my-course-msg" class="form-msg" role="alert"></p>
+
+<div class="card table-card">
+  <table id="my-course-table">
+    <thead>
+      <tr>
+        <th>课程号</th>
+        <th>课程名称</th>
+        <th>学分</th>
+        <th>学期</th>
+        <th>考试类型</th>
+        <th>成绩</th>
+      </tr>
+    </thead>
+    <tbody id="my-course-tbody">
+      <tr><td colspan="6" class="empty">正在加载...</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/my_courses.js') }}"></script>
+{% endblock %}

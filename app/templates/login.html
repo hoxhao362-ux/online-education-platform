@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}登录 - 在线教育平台{% endblock %}
+
+{% block content %}
+<section class="login-layout">
+  <div class="login-intro">
+    <h1>让学习<span class="accent">更简单</span></h1>
+    <p>在线教育平台面向学生与教师提供课程查询、选课、成绩查询与个人资料管理服务。</p>
+    <ul class="feature-list">
+      <li>学生：浏览课程、在线选课、查询本人成绩</li>
+      <li>教师：维护课程、录入与修改成绩</li>
+      <li>统一身份认证与角色权限控制</li>
+    </ul>
+  </div>
+
+  <div class="card login-card">
+    <h2>账号登录</h2>
+    <p class="muted">请输入学号或工号，演示账号密码统一为 123456</p>
+
+    <form id="login-form" novalidate>
+      <label for="account">账号</label>
+      <input id="account" name="account" type="text" maxlength="12"
+             placeholder="例如 202301010001 或 T2001" autocomplete="username">
+
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" maxlength="32"
+             placeholder="请输入密码" autocomplete="current-password">
+
+      <label for="role">登录身份</label>
+      <select id="role" name="role">
+        <option value="">自动识别</option>
+        <option value="student">学生</option>
+        <option value="teacher">教师</option>
+      </select>
+
+      <button id="login-btn" class="btn primary block" type="submit">登 录</button>
+      <p id="login-msg" class="form-msg" role="alert"></p>
+    </form>
+
+    <div class="demo-tip">
+      <strong>演示账号</strong>
+      <span>学生 202301010001 / 202301010002 / 202301010003</span>
+      <span>教师 T2001 / T2002</span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

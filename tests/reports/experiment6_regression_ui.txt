@@ -1,0 +1,13 @@
+test_03_student_login_success (tests.ui.test_web_ui.WebUiTest.test_03_student_login_success)
+TC-W-03 学生正常登录：跳转课程中心并显示姓名与角色 ... ok
+test_05_enroll_course (tests.ui.test_web_ui.WebUiTest.test_05_enroll_course)
+TC-W-05 提交选课：提示选课成功，按钮变为已选 ... ok
+test_06_my_courses (tests.ui.test_web_ui.WebUiTest.test_06_my_courses)
+TC-W-06 我的课程：展示已选课程与成绩状态 ... ok
+test_07_profile_update (tests.ui.test_web_ui.WebUiTest.test_07_profile_update)
+TC-W-07 个人资料：读取当前资料，修改班级并持久化 ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.342s
+
+OK

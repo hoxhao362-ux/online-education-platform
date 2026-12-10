@@ -1,0 +1,4359 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "e6b2d0c5-8a31-4f74-a062-9d3c8e7f1b24"
+    },
+    "item": [
+      {
+        "id": "60b29e16-4832-4277-8bff-9cf8ab0834bd",
+        "name": "REG-01 学生登录（核心流程）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"{{password}}\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "186adeeb-ad72-4f65-bea5-62f4e1d71c7d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                "pm.test('角色正确', () => pm.expect(pm.response.json().data.role).to.eql('student'));"
+              ],
+              "_lastExecutionId": "e39e5980-301c-49fe-a190-66b3c589e3ab"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4c71e9c3-c619-4645-8ff1-8d41b0ab482d",
+        "name": "REG-02 课程列表（受影响功能）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "courses"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5e936610-652a-48d3-a60f-d93d40588e67",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                "pm.test('返回开放课程', () => pm.expect(pm.response.json().data.length).to.eql(3));"
+              ],
+              "_lastExecutionId": "b4f37f5c-87e8-4114-9391-f436987dfc06"
+            }
+          }
+        ]
+      },
+      {
+        "id": "069762e9-a178-4200-bb07-adf6b312bdad",
+        "name": "REG-03 提交选课（核心流程）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "enrollments"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"course_id\": \"C003\",\n  \"term\": \"2025-2026-1\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "01908b5a-411b-4772-b0d9-41559f95fde3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                "pm.test('业务码 201', () => pm.expect(pm.response.json().code).to.eql(201));"
+              ],
+              "_lastExecutionId": "5bdf9906-2fed-4e75-84cb-1c614cc2059a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "863005fd-2f37-46a6-b66f-2b0b4876cf71",
+        "name": "REG-04 我的课程（核心流程）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "enrollments",
+              "mine"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "100cf1ea-f560-4a11-adfc-ed0ab7c035a7",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                "const ids = pm.response.json().data.map(r => r.course_id);",
+                "pm.test('包含 C003', () => pm.expect(ids).to.include('C003'));"
+              ],
+              "_lastExecutionId": "63458370-ed68-4b27-b0b9-6264d6c39ab0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "205a94cb-7d95-4ee5-99ab-ad305a289c6c",
+        "name": "REG-05 重复邮箱修改（DEF-06-01）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "profile"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"wxm@stu.wit.edu.cn\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "c097fed5-bc86-45f3-a1af-717c5a3ada98",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                "pm.test('业务码 409', () => pm.expect(pm.response.json().code).to.eql(409));",
+                "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"该邮箱已被使用\"));"
+              ],
+              "_lastExecutionId": "10a1817a-0267-443c-b4ad-f1de5f3f55f8"
+            }
+          }
+        ]
+      },
+      {
+        "id": "323c8142-72c3-40fd-a62f-f898fbba4a8b",
+        "name": "REG-06 退出登录",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "logout"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "792ea421-df82-4d68-8c2c-89ae6968691f",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));"
+              ],
+              "_lastExecutionId": "c8de8de6-7088-4d27-b370-57bab2ac94ce"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3dc02d84-7ab0-45a4-915a-2d4dd1c2d29f",
+        "name": "REG-07 停用学生登录（DEF-06-02）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"account\": \"202301019999\",\n  \"password\": \"{{password}}\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "616192d5-e670-496d-a6dc-1133960cbf77",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                "pm.test('业务码 401', () => pm.expect(pm.response.json().code).to.eql(401));",
+                "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"账号已被停用，请联系管理员\"));"
+              ],
+              "_lastExecutionId": "27ca8ca3-90bb-4e00-8b6f-742b411c074b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c79b6c51-0303-4089-8da8-f36f78e8d80f",
+        "name": "REG-08 405 中文提示（DEF-06-03）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "courses"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "PATCH"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "46f2869f-52e8-4d2e-b07f-f763fd4baf03",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 405', () => pm.response.to.have.status(405));",
+                "pm.test('业务码 405', () => pm.expect(pm.response.json().code).to.eql(405));",
+                "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求方法不允许\"));"
+              ],
+              "_lastExecutionId": "a1a5ee4c-1095-4be6-a231-0439bd340313"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b1518d25-529f-47a8-b595-e56016d77ce7",
+        "name": "REG-09 404 中文提示（DEF-06-04）",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "not-exists"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "405c2496-112e-4e9e-a8c9-d3e485834a4b",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                "pm.test('业务码 404', () => pm.expect(pm.response.json().code).to.eql(404));",
+                "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求的资源不存在\"));"
+              ],
+              "_lastExecutionId": "cab52d91-044e-4435-b538-f120d7943372"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "202301010002",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "T2001",
+        "key": "teacherId"
+      },
+      {
+        "type": "any",
+        "value": "123456",
+        "key": "password"
+      }
+    ],
+    "info": {
+      "_postman_id": "e6b2d0c5-8a31-4f74-a062-9d3c8e7f1b24",
+      "name": "在线教育平台-实验六回归测试",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "回归测试集：已修复缺陷 4 条 + 核心流程与受影响功能 5 条，用于验证修复有效性并观察连带问题。",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "b7c1d0e3-4a52-4e8f-8d71-2f9b6c5a1e42",
+    "name": "在线教育平台-本地环境",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:5000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "202301010002",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "T2001",
+        "key": "teacherId"
+      },
+      {
+        "type": "any",
+        "value": "123456",
+        "key": "password"
+      }
+    ]
+  },
+  "globals": {
+    "id": "3801fff2-0599-4495-a8ca-4a68271b934c",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 25,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 57.666666666666664,
+      "responseMin": 3,
+      "responseMax": 255,
+      "responseSd": 98.9769894694946,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796221974798,
+      "completed": 1796221976021
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 9,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "3376f7b5-5cfc-4ebe-b96d-a7e3c36e382c",
+          "httpRequestId": "6c7c3cb2-b712-4ce1-9405-dfd49ca1107c"
+        },
+        "item": {
+          "id": "60b29e16-4832-4277-8bff-9cf8ab0834bd",
+          "name": "REG-01 学生登录（核心流程）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"{{studentId}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "186adeeb-ad72-4f65-bea5-62f4e1d71c7d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                  "pm.test('角色正确', () => pm.expect(pm.response.json().data.role).to.eql('student'));"
+                ],
+                "_lastExecutionId": "e39e5980-301c-49fe-a190-66b3c589e3ab"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f4c04e6f-0e03-4ab2-9e3a-24326b975039",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "55",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"account\": \"202301010002\",\n  \"password\": \"123456\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "5fff1204-ead6-4b3b-b226-f92f57b80453",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "293"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Vary",
+              "value": "Cookie"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0; HttpOnly; Path=/; SameSite=Lax"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              48,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              98,
+              105,
+              114,
+              116,
+              104,
+              95,
+              100,
+              97,
+              116,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              99,
+              108,
+              97,
+              115,
+              115,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              232,
+              189,
+              175,
+              229,
+              183,
+              165,
+              50,
+              51,
+              48,
+              49,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              122,
+              104,
+              97,
+              111,
+              109,
+              105,
+              110,
+              64,
+              115,
+              116,
+              117,
+              46,
+              119,
+              105,
+              116,
+              46,
+              101,
+              100,
+              117,
+              46,
+              99,
+              110,
+              34,
+              44,
+              34,
+              101,
+              110,
+              114,
+              111,
+              108,
+              108,
+              95,
+              121,
+              101,
+              97,
+              114,
+              34,
+              58,
+              50,
+              48,
+              50,
+              51,
+              44,
+              34,
+              103,
+              101,
+              110,
+              100,
+              101,
+              114,
+              34,
+              58,
+              34,
+              229,
+              165,
+              179,
+              34,
+              44,
+              34,
+              109,
+              97,
+              106,
+              111,
+              114,
+              34,
+              58,
+              34,
+              232,
+              189,
+              175,
+              228,
+              187,
+              182,
+              229,
+              183,
+              165,
+              231,
+              168,
+              139,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              232,
+              181,
+              181,
+              230,
+              149,
+              143,
+              34,
+              44,
+              34,
+              112,
+              104,
+              111,
+              110,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              51,
+              48,
+              49,
+              48,
+              49,
+              48,
+              48,
+              48,
+              50,
+              34,
+              125,
+              125,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              231,
+              153,
+              187,
+              229,
+              189,
+              149,
+              230,
+              136,
+              144,
+              229,
+              138,
+              159,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 255,
+          "responseSize": 293
+        },
+        "id": "60b29e16-4832-4277-8bff-9cf8ab0834bd",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 200",
+            "skipped": false
+          },
+          {
+            "assertion": "角色正确",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "08034835-1388-494c-8013-f276b50a4f53",
+          "length": 9,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "b49b0b9a-6ecc-4a9e-bc47-8776a762f1b0"
+        },
+        "item": {
+          "id": "4c71e9c3-c619-4645-8ff1-8d41b0ab482d",
+          "name": "REG-02 课程列表（受影响功能）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "courses"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5e936610-652a-48d3-a60f-d93d40588e67",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                  "pm.test('返回开放课程', () => pm.expect(pm.response.json().data.length).to.eql(3));"
+                ],
+                "_lastExecutionId": "b4f37f5c-87e8-4114-9391-f436987dfc06"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "courses"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f6830ccd-10ed-4b8c-bd9d-6c2215b70d93",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "7f9cd492-bc48-4655-bde4-d27e7a2813d2",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "708"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              48,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              91,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              149,
+              176,
+              230,
+              141,
+              174,
+              229,
+              186,
+              147,
+              229,
+              142,
+              159,
+              231,
+              144,
+              134,
+              228,
+              184,
+              142,
+              229,
+              186,
+              148,
+              231,
+              148,
+              168,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              52,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              54,
+              52,
+              44,
+              34,
+              112,
+              114,
+              101,
+              114,
+              101,
+              113,
+              95,
+              105,
+              100,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              84,
+              50,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              229,
+              188,
+              160,
+              228,
+              188,
+              159,
+              34,
+              125,
+              44,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              232,
+              189,
+              175,
+              228,
+              187,
+              182,
+              232,
+              174,
+              190,
+              232,
+              174,
+              161,
+              228,
+              184,
+              142,
+              228,
+              189,
+              147,
+              231,
+              179,
+              187,
+              231,
+              187,
+              147,
+              230,
+              158,
+              132,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              51,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              52,
+              56,
+              44,
+              34,
+              112,
+              114,
+              101,
+              114,
+              101,
+              113,
+              95,
+              105,
+              100,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              84,
+              50,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              157,
+              142,
+              229,
+              168,
+              156,
+              34,
+              125,
+              44,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              51,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              149,
+              176,
+              230,
+              141,
+              174,
+              231,
+              187,
+              147,
+              230,
+              158,
+              132,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              52,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              104,
+              111,
+              117,
+              114,
+              115,
+              34,
+              58,
+              54,
+              52,
+              44,
+              34,
+              112,
+              114,
+              101,
+              114,
+              101,
+              113,
+              95,
+              105,
+              100,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              84,
+              50,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              229,
+              188,
+              160,
+              228,
+              188,
+              159,
+              34,
+              125,
+              93,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 708
+        },
+        "id": "4c71e9c3-c619-4645-8ff1-8d41b0ab482d",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 200",
+            "skipped": false
+          },
+          {
+            "assertion": "返回开放课程",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "fe0d8abb-da5b-457c-88a8-9acf6c8f0375",
+          "length": 9,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "c41a99f6-3ed8-4d2c-9091-9aabc007bc42"
+        },
+        "item": {
+          "id": "069762e9-a178-4200-bb07-adf6b312bdad",
+          "name": "REG-03 提交选课（核心流程）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "enrollments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"course_id\": \"C003\",\n  \"term\": \"2025-2026-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "01908b5a-411b-4772-b0d9-41559f95fde3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('业务码 201', () => pm.expect(pm.response.json().code).to.eql(201));"
+                ],
+                "_lastExecutionId": "5bdf9906-2fed-4e75-84cb-1c614cc2059a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "enrollments"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "dc241051-5d2c-49b3-98e1-cc01df006c4a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "50",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"course_id\": \"C003\",\n  \"term\": \"2025-2026-1\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "b8628bcb-87d7-4ea9-ab09-d556c5a05acc",
+          "status": "CREATED",
+          "code": 201,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "199"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Vary",
+              "value": "Cookie"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              49,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              51,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              149,
+              176,
+              230,
+              141,
+              174,
+              231,
+              187,
+              147,
+              230,
+              158,
+              132,
+              34,
+              44,
+              34,
+              101,
+              120,
+              97,
+              109,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              230,
+              156,
+              159,
+              230,
+              156,
+              171,
+              34,
+              44,
+              34,
+              115,
+              99,
+              111,
+              114,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              51,
+              48,
+              49,
+              48,
+              49,
+              48,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              84,
+              50,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              116,
+              101,
+              114,
+              109,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              233,
+              128,
+              137,
+              232,
+              175,
+              190,
+              230,
+              136,
+              144,
+              229,
+              138,
+              159,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 199
+        },
+        "id": "069762e9-a178-4200-bb07-adf6b312bdad",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 201",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e964ae49-5a53-45c8-a938-1be30a818df4",
+          "length": 9,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "e3311870-a953-4c23-9bda-33f18e360332"
+        },
+        "item": {
+          "id": "863005fd-2f37-46a6-b66f-2b0b4876cf71",
+          "name": "REG-04 我的课程（核心流程）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "enrollments",
+                "mine"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "100cf1ea-f560-4a11-adfc-ed0ab7c035a7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));",
+                  "const ids = pm.response.json().data.map(r => r.course_id);",
+                  "pm.test('包含 C003', () => pm.expect(ids).to.include('C003'));"
+                ],
+                "_lastExecutionId": "63458370-ed68-4b27-b0b9-6264d6c39ab0"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "enrollments",
+              "mine"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2555f38d-2fa0-498c-bb04-5e3b4264ea5b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "797a8a43-6ae0-4ccf-8ae6-2752a4a3a22e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "639"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Vary",
+              "value": "Cookie"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              48,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              91,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              49,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              149,
+              176,
+              230,
+              141,
+              174,
+              229,
+              186,
+              147,
+              229,
+              142,
+              159,
+              231,
+              144,
+              134,
+              228,
+              184,
+              142,
+              229,
+              186,
+              148,
+              231,
+              148,
+              168,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              52,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              101,
+              120,
+              97,
+              109,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              230,
+              156,
+              159,
+              230,
+              156,
+              171,
+              34,
+              44,
+              34,
+              115,
+              99,
+              111,
+              114,
+              101,
+              34,
+              58,
+              56,
+              53,
+              46,
+              48,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              229,
+              188,
+              160,
+              228,
+              188,
+              159,
+              34,
+              44,
+              34,
+              116,
+              101,
+              114,
+              109,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              125,
+              44,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              50,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              232,
+              189,
+              175,
+              228,
+              187,
+              182,
+              232,
+              174,
+              190,
+              232,
+              174,
+              161,
+              228,
+              184,
+              142,
+              228,
+              189,
+              147,
+              231,
+              179,
+              187,
+              231,
+              187,
+              147,
+              230,
+              158,
+              132,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              51,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              101,
+              120,
+              97,
+              109,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              230,
+              156,
+              159,
+              230,
+              156,
+              171,
+              34,
+              44,
+              34,
+              115,
+              99,
+              111,
+              114,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              157,
+              142,
+              229,
+              168,
+              156,
+              34,
+              44,
+              34,
+              116,
+              101,
+              114,
+              109,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              125,
+              44,
+              123,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              67,
+              48,
+              48,
+              51,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              230,
+              149,
+              176,
+              230,
+              141,
+              174,
+              231,
+              187,
+              147,
+              230,
+              158,
+              132,
+              34,
+              44,
+              34,
+              99,
+              111,
+              117,
+              114,
+              115,
+              101,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              229,
+              191,
+              133,
+              228,
+              191,
+              174,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              100,
+              105,
+              116,
+              34,
+              58,
+              52,
+              46,
+              48,
+              44,
+              34,
+              100,
+              101,
+              112,
+              116,
+              34,
+              58,
+              34,
+              232,
+              174,
+              161,
+              231,
+              174,
+              151,
+              230,
+              156,
+              186,
+              229,
+              173,
+              166,
+              233,
+              153,
+              162,
+              34,
+              44,
+              34,
+              101,
+              120,
+              97,
+              109,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              230,
+              156,
+              159,
+              230,
+              156,
+              171,
+              34,
+              44,
+              34,
+              115,
+              99,
+              111,
+              114,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              116,
+              101,
+              97,
+              99,
+              104,
+              101,
+              114,
+              95,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              229,
+              188,
+              160,
+              228,
+              188,
+              159,
+              34,
+              44,
+              34,
+              116,
+              101,
+              114,
+              109,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              34,
+              125,
+              93,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 639
+        },
+        "id": "863005fd-2f37-46a6-b66f-2b0b4876cf71",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 200",
+            "skipped": false
+          },
+          {
+            "assertion": "包含 C003",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6203397b-b543-4adb-98aa-23f7b619c089",
+          "length": 9,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "63c3f2b1-b8a3-4d3b-9e87-62dcbeb86738"
+        },
+        "item": {
+          "id": "205a94cb-7d95-4ee5-99ab-ad305a289c6c",
+          "name": "REG-05 重复邮箱修改（DEF-06-01）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "profile"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"wxm@stu.wit.edu.cn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c097fed5-bc86-45f3-a1af-717c5a3ada98",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('业务码 409', () => pm.expect(pm.response.json().code).to.eql(409));",
+                  "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"该邮箱已被使用\"));"
+                ],
+                "_lastExecutionId": "10a1817a-0267-443c-b4ad-f1de5f3f55f8"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "auth",
+              "profile"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "eb168a1b-3c54-40d0-a149-740abe9c423c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "35",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"wxm@stu.wit.edu.cn\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "ec2bc8e5-6e8c-409e-a756-f2bc1dbf6e40",
+          "status": "CONFLICT",
+          "code": 409,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "59"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Vary",
+              "value": "Cookie"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              52,
+              48,
+              57,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              232,
+              175,
+              165,
+              233,
+              130,
+              174,
+              231,
+              174,
+              177,
+              229,
+              183,
+              178,
+              232,
+              162,
+              171,
+              228,
+              189,
+              191,
+              231,
+              148,
+              168,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 59
+        },
+        "id": "205a94cb-7d95-4ee5-99ab-ad305a289c6c",
+        "assertions": [
+          {
+            "assertion": "HTTP 409",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 409",
+            "skipped": false
+          },
+          {
+            "assertion": "提示文案",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4e458dbe-3e65-41cd-96f0-1b0b7af38cd5",
+          "length": 9,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "ec5c0e66-896f-4317-94bf-b4e3cd392819"
+        },
+        "item": {
+          "id": "323c8142-72c3-40fd-a62f-f898fbba4a8b",
+          "name": "REG-06 退出登录",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "792ea421-df82-4d68-8c2c-89ae6968691f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('业务码 200', () => pm.expect(pm.response.json().code).to.eql(200));"
+                ],
+                "_lastExecutionId": "c8de8de6-7088-4d27-b370-57bab2ac94ce"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "auth",
+              "logout"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "047ffdc4-2818-4da9-8e9e-e619da11571a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": "session=.eJyrVspLzE1VslJ6sXXrs6n9SjpKRfk5IH5xSWlKal4JUKC0OLUoPjMFKGZkYGRsYAiEBgZGUAmobhSZWgDuexoc.axAsFw.NVIKrj7iwORkOYefqw-DYzUnXY0",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "0",
+              "system": true
+            }
+          ],
+          "method": "POST"
+        },
+        "response": {
+          "id": "cb59a473-754a-4cd1-8f70-cfb3077ca1c1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "53"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Vary",
+              "value": "Cookie"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "session=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; HttpOnly; Path=/; SameSite=Lax"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              50,
+              48,
+              48,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              229,
+              183,
+              178,
+              233,
+              128,
+              128,
+              229,
+              135,
+              186,
+              231,
+              153,
+              187,
+              229,
+              189,
+              149,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 53
+        },
+        "id": "323c8142-72c3-40fd-a62f-f898fbba4a8b",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "cb40388f-c43f-4801-841f-cd76ec419f88",
+          "length": 9,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "9ecab9fe-3d3e-47ca-80c2-023e57743a36"
+        },
+        "item": {
+          "id": "3dc02d84-7ab0-45a4-915a-2d4dd1c2d29f",
+          "name": "REG-07 停用学生登录（DEF-06-02）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"202301019999\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "616192d5-e670-496d-a6dc-1133960cbf77",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('业务码 401', () => pm.expect(pm.response.json().code).to.eql(401));",
+                  "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"账号已被停用，请联系管理员\"));"
+                ],
+                "_lastExecutionId": "27ca8ca3-90bb-4e00-8b6f-742b411c074b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "08e2b12b-726a-41e6-a9e2-de2d74c4784c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "55",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"account\": \"202301019999\",\n  \"password\": \"123456\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "f88b81af-2b82-4402-b374-7a1ceade02b5",
+          "status": "UNAUTHORIZED",
+          "code": 401,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "77"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              52,
+              48,
+              49,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              232,
+              180,
+              166,
+              229,
+              143,
+              183,
+              229,
+              183,
+              178,
+              232,
+              162,
+              171,
+              229,
+              129,
+              156,
+              231,
+              148,
+              168,
+              239,
+              188,
+              140,
+              232,
+              175,
+              183,
+              232,
+              129,
+              148,
+              231,
+              179,
+              187,
+              231,
+              174,
+              161,
+              231,
+              144,
+              134,
+              229,
+              145,
+              152,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 230,
+          "responseSize": 77
+        },
+        "id": "3dc02d84-7ab0-45a4-915a-2d4dd1c2d29f",
+        "assertions": [
+          {
+            "assertion": "HTTP 401",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 401",
+            "skipped": false
+          },
+          {
+            "assertion": "提示文案",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "dbd8c892-5cd1-44c6-89b3-7e5b0cf21784",
+          "length": 9,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "14564a4f-f281-4cbc-8d04-d7347733534a"
+        },
+        "item": {
+          "id": "c79b6c51-0303-4089-8da8-f36f78e8d80f",
+          "name": "REG-08 405 中文提示（DEF-06-03）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "courses"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "PATCH"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "46f2869f-52e8-4d2e-b07f-f763fd4baf03",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 405', () => pm.response.to.have.status(405));",
+                  "pm.test('业务码 405', () => pm.expect(pm.response.json().code).to.eql(405));",
+                  "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求方法不允许\"));"
+                ],
+                "_lastExecutionId": "a1a5ee4c-1095-4be6-a231-0439bd340313"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "courses"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "43e738df-1c46-4e7e-af17-e4732d6c417b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "0",
+              "system": true
+            }
+          ],
+          "method": "PATCH"
+        },
+        "response": {
+          "id": "cedd9890-babc-430d-99c3-fef01de95948",
+          "status": "METHOD NOT ALLOWED",
+          "code": 405,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "59"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              52,
+              48,
+              53,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              232,
+              175,
+              183,
+              230,
+              177,
+              130,
+              230,
+              150,
+              185,
+              230,
+              179,
+              149,
+              228,
+              184,
+              141,
+              229,
+              133,
+              129,
+              232,
+              174,
+              184,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 59
+        },
+        "id": "c79b6c51-0303-4089-8da8-f36f78e8d80f",
+        "assertions": [
+          {
+            "assertion": "HTTP 405",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 405",
+            "skipped": false
+          },
+          {
+            "assertion": "提示文案",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "74580739-97ff-4cc1-8001-5bc2baf40a2f",
+          "length": 9,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "a7938b75-b500-4d85-9fa7-59bf9605280e"
+        },
+        "item": {
+          "id": "b1518d25-529f-47a8-b595-e56016d77ce7",
+          "name": "REG-09 404 中文提示（DEF-06-04）",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "not-exists"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "405c2496-112e-4e9e-a8c9-d3e485834a4b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('业务码 404', () => pm.expect(pm.response.json().code).to.eql(404));",
+                  "pm.test('提示文案', () => pm.expect(pm.response.json().message).to.eql(\"请求的资源不存在\"));"
+                ],
+                "_lastExecutionId": "cab52d91-044e-4435-b538-f120d7943372"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "5000",
+            "path": [
+              "api",
+              "not-exists"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "82ee766e-0dcf-4c17-b357-dcc03bb58734",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:5000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "1eb6d972-7820-4ec9-a4a8-7dbb0f555abc",
+          "status": "NOT FOUND",
+          "code": 404,
+          "header": [
+            {
+              "key": "Server",
+              "value": "Werkzeug/3.1.8 Python/3.13.11"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 14:32:55 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "62"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              52,
+              48,
+              52,
+              44,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              232,
+              175,
+              183,
+              230,
+              177,
+              130,
+              231,
+              154,
+              132,
+              232,
+              181,
+              132,
+              230,
+              186,
+              144,
+              228,
+              184,
+              141,
+              229,
+              173,
+              152,
+              229,
+              156,
+              168,
+              34,
+              125,
+              10
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 62
+        },
+        "id": "b1518d25-529f-47a8-b595-e56016d77ce7",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "业务码 404",
+            "skipped": false
+          },
+          {
+            "assertion": "提示文案",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2149
+    },
+    "failures": [],
+    "error": null
+  }
+}

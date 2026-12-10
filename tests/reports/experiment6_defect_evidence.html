@@ -1,0 +1,24 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><style>
+body{margin:0;background:#eef2f8;color:#1f2937;font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px}
+.head{background:linear-gradient(90deg,#17365d,#23527c);color:#fff;border-radius:12px;padding:24px 30px}
+.head h1{margin:0 0 8px;font-size:24px}.head p{margin:0;color:#d7e6f7;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;box-shadow:0 2px 8px rgba(15,35,65,.05)}
+.card .num{font-size:28px;font-weight:800;color:#17365d}.card .lbl{color:#64748b;font-size:13px;margin-top:4px}
+h2{font-size:17px;margin:26px 0 10px;color:#17365d}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,35,65,.05)}
+th{background:#e8eef7;color:#17365d;text-align:left;padding:11px 12px;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #edf1f7;font-size:13px;color:#334155;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.ok{color:#15803d;font-weight:700}.warn{color:#b45309;font-weight:700}.small{color:#64748b;font-size:12px}
+</style></head><body><div class='wrap'><div class='head'><h1>实验六 缺陷修复与回归验证</h1><p>在线教育平台 · 缺陷闭环与回归结果 · 2026-12-02</p></div>
+<div class='cards'>
+<div class='card'><div class='num'>6</div><div class='lbl'>登记缺陷</div></div>
+<div class='card'><div class='num' style='color:#15803d'>5</div><div class='lbl'>修复关闭</div></div>
+<div class='card'><div class='num' style='color:#b45309'>1</div><div class='lbl'>暂缓优化</div></div>
+<div class='card'><div class='num'>18</div><div class='lbl'>回归用例（单元5 / 接口9 / UI4）</div></div>
+</div>
+<h2>缺陷修复前后对照</h2><table><tr><th style='width:26%'>缺陷</th><th>修复前</th><th>修复后</th><th>状态</th></tr><tr><td>DEF-06-02 停用学生登录</td><td>HTTP 200 · 登录成功</td><td>HTTP 401 · 账号已被停用，请联系管理员</td><td class='ok'>已关闭</td></tr><tr><td>DEF-06-01 资料修改重复邮箱</td><td>HTTP 500 · 服务器内部错误，请稍后重试</td><td>HTTP 409 · 该邮箱已被使用</td><td class='ok'>已关闭</td></tr><tr><td>DEF-06-03 405 提示文案</td><td>HTTP 405 · The method is not allowed for the requested URL.</td><td>HTTP 405 · 请求方法不允许</td><td class='ok'>已关闭</td></tr><tr><td>DEF-06-04 404 提示文案</td><td>HTTP 404 · The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</td><td>HTTP 404 · 请求的资源不存在</td><td class='ok'>已关闭</td></tr><tr><td>DEF-06-05 选课成功提示被刷新清空</td><td>TC-W-05 等待“选课成功”超时，提示不可见</td><td>TC-W-05 通过，提示与状态均正确</td><td class='ok'>已关闭</td></tr><tr><td>DEF-06-06 先修课程循环依赖</td><td>仅校验自引用，A↔B 可形成环路</td><td>登记风险，需引入图遍历检测，暂缓</td><td class='warn'>暂缓</td></tr></table>
+<h2>说明</h2><p class='small'>DEF-06-01～04 由 tests/api/check_defects.py 对同一组请求在修复前后各执行一次得到；DEF-06-05 由 Selenium 用例 TC-W-05 暴露并回归通过；DEF-06-06 属于数据完整性优化项，当前无环检测业务接口，登记为暂缓并纳入后续迭代。</p>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}在线教育平台{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">E</span>在线教育平台</div>
+    <nav class="nav">
+      <a href="/courses" id="nav-courses">课程中心</a>
+      <a href="/my-courses" id="nav-my-courses">我的课程</a>
+      <a href="/profile" id="nav-profile">个人中心</a>
+      <span id="nav-user" class="nav-user"></span>
+      <button id="logout-btn" class="link-btn" type="button">退出登录</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

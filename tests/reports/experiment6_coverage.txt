@@ -1,0 +1,9 @@
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+app\service\__init__.py                 0      0   100%
+app\service\auth_service.py           118     49    58%   30-63, 68-99, 143, 153, 155-158, 178, 184, 192-200
+app\service\course_service.py          96      7    93%   95, 105, 115, 123-125, 130
+app\service\enrollment_service.py      25      0   100%
+app\service\score_service.py           66      0   100%
+-----------------------------------------------------------------
+TOTAL                                 305     56    82%

@@ -1,0 +1,25 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><style>
+body{margin:0;background:#eef2f8;color:#1f2937;font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px}
+.head{background:linear-gradient(90deg,#17365d,#23527c);color:#fff;border-radius:12px;padding:24px 30px}
+.head h1{margin:0 0 8px;font-size:24px}.head p{margin:0;color:#d7e6f7;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;box-shadow:0 2px 8px rgba(15,35,65,.05)}
+.card .num{font-size:28px;font-weight:800;color:#17365d}.card .lbl{color:#64748b;font-size:13px;margin-top:4px}
+h2{font-size:17px;margin:26px 0 10px;color:#17365d}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(15,35,65,.05)}
+th{background:#e8eef7;color:#17365d;text-align:left;padding:11px 12px;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #edf1f7;font-size:13px;color:#334155}
+tr:last-child td{border-bottom:0}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+.small{color:#64748b;font-size:12px}
+</style></head><body><div class='wrap'><div class='head'><h1>实验六 单元测试执行报告</h1><p>unittest（xUnit 家族）· 83 条用例 · 覆盖率 coverage.py · 2026-12-02</p></div>
+<div class='cards'>
+<div class='card'><div class='num'>83</div><div class='lbl'>单元测试用例</div></div>
+<div class='card'><div class='num' style='color:#15803d'>0</div><div class='lbl'>失败 / 错误</div></div>
+<div class='card'><div class='num'>5.18s</div><div class='lbl'>执行耗时</div></div>
+<div class='card'><div class='num'>82%</div><div class='lbl'>Service 层语句覆盖率</div></div>
+</div>
+<h2>Service 层覆盖率</h2><table><tr><th>文件</th><th>可执行语句</th><th>未覆盖</th><th>覆盖率</th></tr><tr><td>__init__.py</td><td>0</td><td>0</td><td class='ok'>100%</td></tr><tr><td>auth_service.py</td><td>118</td><td>49</td><td class='ok'>58%</td></tr><tr><td>course_service.py</td><td>96</td><td>7</td><td class='ok'>93%</td></tr><tr><td>enrollment_service.py</td><td>25</td><td>0</td><td class='ok'>100%</td></tr><tr><td>score_service.py</td><td>66</td><td>0</td><td class='ok'>100%</td></tr></table>
+<h2>执行结论</h2><p class='small'>83 条用例全部通过（OK）。课程 Service 93%，选课 Service 100%，成绩 Service 100%，认证 Service 58%；认证模块的注册与部分资料分支不在本次新增范围，整体语句覆盖率 82%。</p>
+</div></body></html>
